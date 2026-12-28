@@ -1,0 +1,84 @@
+# Overview and installing
+
+After this page you know what the pages module gives you and the words it uses, and you can add it to a site.
+
+`aquila-page` is the pages module of Aquila CMS: with it, pages are made in the admin and the site draws them on the
+server.
+
+A content manager creates a page in the admin, picks a template, fills the template's slots with blocks (a banner, some
+text) and publishes it. Visitors see it at `/{slug}`, drawn on the server with Thymeleaf, a template engine that fills
+HTML files with data on the server ([Thymeleaf](/reference/spring#thymeleaf)). You write the template files and the
+blocks; the templates themselves are made in the admin. The demo site
+([`aquila-demo`](https://github.com/Aquila-Dev-HQ/aquila-demo)) uses it: `templates/pages/content.html`, `HeroBlock`
+and `LatestPostsData`.
+
+| Word | What it is | Where it is made |
+|---|---|---|
+| Template file | An HTML file in `templates/pages/` with slot tags in it | in code |
+| Block | A piece of a page: a class with fields, and a view file | in code |
+| Page controller | Optional: a class that loads data for the pages of a template | in code |
+| Template | A name, a template file, perhaps a page controller, and the blocks each slot allows | in the admin |
+| Page | A title, a template, and the blocks in its slots | in the admin |
+
+## Install it
+
+Release 0.1.0 is on Maven Central, built for the platform's release 0.1.0.
+
+### In a new site
+
+Create the site with `aquila new my-site --with page`: see
+[Create a site and run it](/start/installation#create-a-site-and-run-it). What `--with page` adds is listed on
+[What a site contains](/start/site-layout#worth-knowing).
+
+### In a site you already have
+
+A site adds one dependency to its `pom.xml`:
+
+```xml
+<dependency>
+  <groupId>dev.aquila-cms</groupId>
+  <artifactId>aquila-page</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
+**That is all the wiring.** It brings `aquila-cms` and Thymeleaf with it, creates its own tables (`aquila_page` and
+`aquila_page_template`), and adds "Pages" and "Templates" to the admin's sidebar. Spring Boot switches the module on by
+itself because the library is there, which is called auto-configuration
+([Starter + auto-configuration](/reference/spring#starter-auto-configuration)). A site that did not have Aquila CMS
+before also needs what
+[Adding Aquila to a site you already have](/start/installation#adding-aquila-to-a-site-you-already-have) lists.
+
+### Then make a template
+
+[Make a template](/pages/templates) in the admin. A page can't be saved without one, and the module ships none. It does
+ship one block, "Rich text".
+
+## Switching it off
+
+- **To switch it off**, set `aquila.page.enabled=false`: no page type, no page URLs, no templates, and its migrations
+  don't run (tables made earlier stay). It is also off when `aquila.cms.enabled=false`, and in an application that is
+  not a servlet web application, the kind of web application that Spring MVC serves
+  ([the conditions](/reference/spring#conditionalonproperty-conditionalonwebapplication)).
+- **A site whose own classes build on the page can't switch it off that way.** With the module off, a site that
+  [replaces the page](/pages/templates#replacing-the-page) or [extends it](/pages/templates#extending-the-page) no longer
+  starts: its class still points at a part of the module that isn't there. Take those classes out as well.
+
+## Also worth knowing
+
+- **`@EntityScan`.** This annotation names the packages in which Spring looks for entities, the classes mapped to tables
+  ([`@EntityScan`](/reference/spring#entityscan-enablejparepositories)). If your site declares one, it must include
+  `dev.aquilacms.page` (and `dev.aquilacms.cms`).
+- **Migrations.** The module runs its own, with a history table of its own: see
+  [The order of migrations](/basics/migrations#the-order-of-migrations). The module's tests run its PostgreSQL migration
+  against a real PostgreSQL 17 server, and the release workflow stops if they are skipped.
+- **Admin API.** The module adds an address for the admin that lists the template files and their slots: see
+  [the API reference](/reference/api#admin). Templates themselves are items of the type `page-template`.
+- **Before you go live**, read what [a ticked home page](/pages/urls#the-home-page) replaces, and how page URLs meet
+  [your security rules](/pages/urls#page-urls-and-what-wins-over-a-page).
+- **How it is built.** [Writing a module](/modules/overview) explains the mechanisms this module is built from (its
+  migrations, its editors in the admin, selects whose choices come from code, the home page rule).
+- **Source and licence.** The module is in the repository
+  [`aquila-page`](https://github.com/Aquila-Dev-HQ/aquila-page), under the Apache License 2.0.
+
+Next: [Templates](/pages/templates).

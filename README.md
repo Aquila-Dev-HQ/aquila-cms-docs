@@ -1,8 +1,7 @@
 # Aquila CMS documentation
 
-This repository will be the documentation site of Aquila CMS, a headless content management system for Java websites
-built with Spring Boot. So far it is only a starting point, made with [VitePress](https://vitepress.dev/) and still
-holding its sample pages; the guide to the CMS is in `docs/using-aquila-cms.md` of the platform repository.
+This repository is the source of the documentation site of Aquila CMS, a headless content management system for Java
+websites built with Spring Boot. The site is made with [VitePress](https://vitepress.dev/).
 
 The other repositories:
 
@@ -15,10 +14,11 @@ Licence: Apache License 2.0 (see [`LICENSE`](LICENSE)).
 
 ## Working on the site
 
-You need [Node.js](https://nodejs.org/). In this folder:
+You need [Node.js 24](https://nodejs.org/) (24.2 or newer). In this folder:
 
 ```
 npm ci              # once: fetches VitePress
 npm run docs:dev    # serves the site and reloads it as you edit
 npm run docs:build  # builds the finished site into .vitepress/dist
+npm test            # checks the pages against the sidebar and the text rules
 ```
