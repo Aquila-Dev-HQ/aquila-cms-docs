@@ -143,7 +143,7 @@ The CMS finds your types by itself: after Hibernate has built its list of mapped
 (Spring's annotation that names packages to search for beans, the objects that Spring creates and keeps:
 [Bean, injection](/reference/spring#bean-injection)).
 
-## `@CmsType` (on the class)
+## `@CmsType` (on the class) {#cmstype-on-the-class}
 
 | Attribute | Default | Meaning |
 |---|---|---|

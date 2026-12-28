@@ -2,7 +2,7 @@
 
 After this page you can run code of your own when an item goes live, and keep a rule that spans several items.
 
-## Reacting when an item goes live: `ItemPublished`
+## Reacting when an item goes live: `ItemPublished` {#reacting-when-an-item-goes-live-itempublished}
 
 The CMS announces each publish with a Spring event: an object that Spring passes to every bean method that listens for
 its type ([Application events](/reference/spring#application-events)). A bean is an object that Spring creates and

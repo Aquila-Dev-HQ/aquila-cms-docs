@@ -7,9 +7,9 @@
     "node": ">=24.2"
   },
   "scripts": {
-    "test": "node --test \"scripts/*.test.mjs\" && node scripts/check-sidebar.mjs && node scripts/check-text.mjs",
+    "test": "node --test \"scripts/*.test.mjs\" && node scripts/check-sidebar.mjs && node scripts/check-text.mjs && node scripts/check-anchors.mjs",
     "docs:dev": "vitepress dev",
-    "docs:build": "vitepress build",
+    "docs:build": "vitepress build && node scripts/check-anchors.mjs --built",
     "docs:preview": "vitepress preview"
   },
   "keywords": [],

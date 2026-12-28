@@ -225,7 +225,7 @@ asking one [`ManagedClassNameFilter`](/reference/spring#managedclassnamefilter) 
 `aquila-core`'s `DefaultEntityFilter` is that bean; to answer, it scans the same packages once itself. From that scan
 Aquila also lists every association typed with a replaceable base, and hands the list to Hibernate as a setting. A small
 hook inside Hibernate's startup
-([`MetadataSourcesContributor`](/reference/spring#hibernate-s-metadatasourcescontributor)) turns it into an in-memory
+([`MetadataSourcesContributor`](/reference/spring#hibernates-metadatasourcescontributor)) turns it into an in-memory
 `orm.xml` (JPA's XML alternative to annotations) that names the real targets, before Hibernate works out any table.
 `EntityRegistry` is built afterwards from what Hibernate actually mapped, and checks that every such association really
 points at the live class. A site gets `aquila-core` through `aquila-cms` without declaring it.

@@ -76,7 +76,7 @@ to a table): it has no table and no migration, and is stored as JSON inside its 
 - **A module that ships blocks** [lists their classes](/basics/records#a-mixed-list), as this one does for
   `RichTextBlock`.
 
-## What a block's view gets
+## What a block's view gets {#what-a-blocks-view-gets}
 
 | Name | What it is |
 |---|---|

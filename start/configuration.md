@@ -74,7 +74,7 @@ echo "{bcrypt}$(htpasswd -bnBC 10 "" 'my-password' | tr -d ':\n')"
 The [`example-site`](https://github.com/Aquila-Dev-HQ/aquila-cms/tree/v0.1.0/example-site) of the platform's repository
 ships the hash of `admin`/`admin`: demo only, never reuse it.
 
-### Before you publish the site's code
+### Before you publish the site's code {#before-you-publish-the-sites-code}
 
 Before you push the site to a public repository, take the hash out of `application.yml`: whoever has it can try
 passwords against it on a computer of their own, as many as they like. Delete the `password-hash` line and set the

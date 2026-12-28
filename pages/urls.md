@@ -24,7 +24,7 @@ stays yours:
   [`WebMvcConfigurer`](/reference/spring#webmvcconfigurer)), and so does your `@ControllerAdvice`, a class that adds to
   or handles errors for many controllers at once (see [`@RestControllerAdvice`](/reference/spring#restcontrolleradvice),
   its form for JSON), unless it is limited to certain packages or controllers
-  ([Errors](/pages/errors#when-a-page-can-t-be-drawn)).
+  ([Errors](/pages/errors#when-a-page-cant-be-drawn)).
 - **Security is yours.** The module adds no rules: page URLs fall under your own `SecurityFilterChain`, the rules that a
   request passes before it reaches your code ([`SecurityFilterChain`](/reference/spring#securityfilterchain-and-order)).
   If your site asks for a login everywhere, visitors get a 401 or your login page until you open the page URLs. In your
@@ -65,7 +65,7 @@ that adds it.
 - **Known limit:** if a ticked page is published *while it is in the trash* and restored later, two pages are ticked.
   `/` then shows the one whose first publish date is latest, until a ticked page is published again.
 
-## What wins at `/`
+## What wins at `/` {#what-wins-at}
 
 | Your site has | With a ticked, published page | Without |
 |---|---|---|

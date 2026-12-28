@@ -24,7 +24,7 @@ const IN_THE_SITE = [
 ]
 
 /** Marks each line that belongs to a code fence, the fences themselves included. */
-function inFence(lines) {
+export function inFence(lines) {
   let fence = null
   return lines.map((line) => {
     const [, marks, rest] = line.match(/^\s*(`{3,}|~{3,})(.*)$/) ?? []

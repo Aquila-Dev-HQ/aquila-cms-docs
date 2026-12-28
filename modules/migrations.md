@@ -2,7 +2,7 @@
 
 After this page your module can ship its own SQL files, which make its tables in every site that adds it.
 
-## Shipping migrations: `ModuleMigrations`
+## Shipping migrations: `ModuleMigrations` {#shipping-migrations-modulemigrations}
 
 A migration is a versioned SQL file that Flyway runs once on each database, at startup
 ([Flyway](/reference/spring#flyway)). Declare a `dev.aquilacms.core.migrate.ModuleMigrations` bean, an object that

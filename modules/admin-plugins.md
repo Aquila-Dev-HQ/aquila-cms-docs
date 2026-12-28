@@ -3,7 +3,7 @@
 After this page your module can add screens to the admin and replace the editor of a field, and you can make a dropdown
 whose choices come from code.
 
-## Shipping admin screens and field editors: `AdminPlugin`
+## Shipping admin screens and field editors: `AdminPlugin` {#shipping-admin-screens-and-field-editors-adminplugin}
 
 A module can add its own screens to the admin, and replace the editor of a field, with components written in Vue and
 built separately. The admin app loads the module's script when it starts, and the script registers them. The module
@@ -186,7 +186,7 @@ build: {
 - **Keep the source outside the platform's `aquila-cms/admin`.** Inside it, the admin's Tailwind build would see your
   classes and generate them, and they would seem to work.
 
-## A select whose choices come from code: `@CmsField(options = ...)`
+## A select whose choices come from code: `@CmsField(options = ...)` {#a-select-whose-choices-come-from-code-cmsfield-options}
 
 An enum is [the simple way to a dropdown](/basics/fields#field-types-validation-and-the-capability-columns). When the
 choices are only known at run time, as the template files of the pages module are, keep the field a `String` and name a

@@ -10,7 +10,7 @@ PostgreSQL and H2. Any other database makes startup fail with
 written yet). A new site uses H2, in a file ([What a site contains](/start/site-layout)); how to point a site at
 PostgreSQL is on [Running in production](/further/production#the-database).
 
-## What the project's tests do on PostgreSQL
+## What the project's tests do on PostgreSQL {#what-the-projects-tests-do-on-postgresql}
 
 `aquila-cms` has a test that runs against a real PostgreSQL 17 server, using Testcontainers, a library that starts one
 in Docker. It starts a test site, saves and reads a row of that site's own, stores a pending edit and publishes it, and

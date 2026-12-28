@@ -101,7 +101,7 @@ files stay in their folder on disk, whichever database you use.
 
 | What | What to do |
 |---|---|
-| The admin's password hash | `application.yml` is packed into the jar, with the hash in it. Give the server a password of its own, and its hash from outside, as the environment variable `AQUILA_CMS_ADMIN_PASSWORDHASH`, which wins over the file: [Before you publish the site's code](/start/configuration#before-you-publish-the-site-s-code). |
+| The admin's password hash | `application.yml` is packed into the jar, with the hash in it. Give the server a password of its own, and its hash from outside, as the environment variable `AQUILA_CMS_ADMIN_PASSWORDHASH`, which wins over the file: [Before you publish the site's code](/start/configuration#before-you-publish-the-sites-code). |
 | `spring.jpa.hibernate.ddl-auto` | A new site has `validate`. Leave it: [`ddl-auto` results](/basics/migrations#ddl-auto-results). |
 | The port | 8080 unless you set `SERVER_PORT` or `server.port`, as [above](#run-the-jar). |
 | Upload limits | A new site lets 10MB through (`spring.servlet.multipart.max-file-size` is 11MB, `max-request-size` 12MB). To allow larger files, raise these and the CMS's own limit together: [Uploads](/further/uploads). |

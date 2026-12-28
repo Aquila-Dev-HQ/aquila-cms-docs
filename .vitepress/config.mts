@@ -9,6 +9,18 @@ export default defineConfig({
   cleanUrls: true,
   // These two are about the repository, not pages of the site.
   srcExclude: ['README.md', 'SECURITY.md'],
+  markdown: {
+    config(md) {
+      // A heading may end with {#anchor}. The label of its permalink is made before that is taken off the heading,
+      // so take it off the label too.
+      md.core.ruler.push('anchor_out_of_permalink_label', (state) => {
+        for (const token of state.tokens.flatMap((token) => token.children ?? [])) {
+          const label = token.type === 'link_open' && token.attrGet('aria-label')
+          if (label) token.attrSet('aria-label', label.replace(/\s*\{#[^}]*\}(?="$)/, ''))
+        }
+      })
+    }
+  },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     search: { provider: 'local' },

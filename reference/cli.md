@@ -18,7 +18,7 @@ Commands:
 `aquila help new` and `aquila help run` show the options of a command, as `aquila new --help` and `aquila run --help`
 do.
 
-## `aquila new`
+## `aquila new` {#aquila-new}
 
 ```text
 Usage: aquila new [-h] [--debug] [--admin-user=<user>]
@@ -57,7 +57,7 @@ It creates the folder `<name>` in the current folder and asks for the admin's pa
   half-way, what was written is removed.
 - It does not run `git init`. The site has a `.gitignore`.
 
-## `aquila run`
+## `aquila run` {#aquila-run}
 
 ```text
 Usage: aquila run [-h] [--debug] [--port=<n>]

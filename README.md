@@ -19,6 +19,6 @@ You need [Node.js 24](https://nodejs.org/) (24.2 or newer). In this folder:
 ```
 npm ci              # once: fetches VitePress
 npm run docs:dev    # serves the site and reloads it as you edit
-npm run docs:build  # builds the finished site into .vitepress/dist
-npm test            # checks the pages against the sidebar and the text rules
+npm run docs:build  # builds the finished site into .vitepress/dist, then checks every link in it
+npm test            # checks the pages against the sidebar, the text rules and the anchors
 ```

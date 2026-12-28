@@ -2,7 +2,7 @@
 
 After this page you can tell what went wrong when the site does not start or a page can't be drawn, and fix it.
 
-## When a page can't be drawn
+## When a page can't be drawn {#when-a-page-cant-be-drawn}
 
 - **Other pages keep working.** If a [page controller or a block's `prepare`](/pages/loading-data) throws, or a view
   fails while it is drawn, that page answers 500 and the log has an ERROR line with the page's id and slug, and the block

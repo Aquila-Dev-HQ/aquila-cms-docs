@@ -74,7 +74,7 @@ included, so restoring never creates a clash), but two saves at the same instant
 **[Extension](/further/extending-a-type) tables** and the join tables of `links` fields follow the same rules; the join
 table's name and column names are Hibernate's defaults unless you set `@JoinTable`.
 
-## `ddl-auto` results
+## `ddl-auto` results {#ddl-auto-results}
 
 `spring.jpa.hibernate.ddl-auto` tells Hibernate whether to touch the schema. A site made with `aquila new` has
 `validate`. Aquila CMS creates its `cms_*` tables with its own Flyway migrations, so Hibernate should not. In what
