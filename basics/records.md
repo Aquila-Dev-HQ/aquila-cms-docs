@@ -230,7 +230,7 @@ One JSON array per list; an empty list is `NULL` in the database and an empty li
   none, and neither the admin nor the public API ever shows it.
 - **The public API** gives the same list with media and links as objects, as at the [top
   level](/basics/fields#field-types-validation-and-the-capability-columns), and without `_refs`. See [Showing
-  content](/basics/showing-content) for the TypeScript side.
+  content](/basics/showing-content#lists-of-records) for the TypeScript side.
 
 ## When the class no longer fits the data
 

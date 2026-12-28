@@ -1,19 +1,13 @@
-import { describe, test, beforeEach, afterEach } from 'node:test'
+import { describe, test, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { checkText, PENDING } from './check-text.mjs'
+import { checkText } from './check-text.mjs'
 
 const roots = []
-let pending
 
-// The tests do not depend on which pages are still pending.
-beforeEach(() => {
-  pending = PENDING.splice(0)
-})
 afterEach(() => {
-  PENDING.splice(0, PENDING.length, ...pending)
   for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true })
 })
 
@@ -116,21 +110,6 @@ describe('checkText', () => {
 
   test('the last page of the sidebar needs no link', () => {
     assert.deepEqual(check({ 'reference/spring.md': ['# Spring concepts used'] }), [])
-  })
-
-  test('a pending page needs no link but needs its heading', () => {
-    PENDING.push('a/page.md')
-    assert.deepEqual(check({ 'a/page.md': ['# Title'] }), [])
-    const messages = check({ 'a/page.md': ['Title'] })
-    assert.equal(messages.length, 1)
-    assert.match(messages[0], /^a\/page\.md:1: /)
-  })
-
-  test('a pending page that ends with a link is no longer pending', () => {
-    PENDING.push('a/page.md')
-    const messages = check({ 'a/page.md': page('Text.') })
-    assert.equal(messages.length, 1)
-    assert.match(messages[0], /^a\/page\.md:\d+: no longer pending/)
   })
 
   test('the home page has no heading or link rule, but the line rules', () => {

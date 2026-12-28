@@ -4,11 +4,6 @@ import path from 'node:path'
 import sidebar from '../.vitepress/sidebar.mts'
 import { markdownFiles } from './check-sidebar.mjs'
 
-/** Pages that are not written yet: they need no closing link. Take a page off the list when you write it. */
-export const PENDING = [
-  'basics/showing-content.md',
-]
-
 // Files about the repository, which are not pages of the site.
 const REPOSITORY_FILES = ['README.md', 'SECURITY.md', 'LICENSE']
 
@@ -59,11 +54,7 @@ function checkPage(file, lines) {
   const last = lines.map((line, index) => index).filter((index) => lines[index].trim()).slice(-5)
   const linked = last.some((index) => !fenced[index] && linksElsewhere(lines[index], file))
   const end = (last.at(-1) ?? 0) + 1
-  if (PENDING.includes(file)) {
-    if (linked) problems.push([end, 'no longer pending: take the page off PENDING in scripts/check-text.mjs'])
-  } else if (!linked && file !== LAST_PAGE) {
-    problems.push([end, 'no link to another page in the last five lines'])
-  }
+  if (!linked && file !== LAST_PAGE) problems.push([end, 'no link to another page in the last five lines'])
   return problems
 }
 
