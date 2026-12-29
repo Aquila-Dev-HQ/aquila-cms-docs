@@ -29,8 +29,9 @@ The values are in six sections: "Colours", "Spacing", "Corner radius", "Typograp
 - **"Preview"** shows headings, text, buttons, a card and your colours drawn with the values as you edit them. The
   shades and the text colours in it are estimates until you save.
 
-"Reset" goes back to the values as they were last loaded or saved. "Unsaved changes" tells you that there is something
-to save.
+"Reset" goes back to the values as they were last loaded or saved. "Save" is available when something on the screen
+has changed, which "Unsaved changes" tells you, when [the fonts folder has changed](#after-you-add-or-remove-files), and
+after a compile that failed.
 
 ## What Save does {#what-save-does}
 
@@ -132,16 +133,19 @@ and "Style" (normal or italic). A file whose name says nothing has the note "Cho
 Choose both and save. What you chose is kept in `_values.scss`, and you can change the choice for any file, also one that
 was read from its name.
 
-A family can be chosen as a font once one of its files has a weight and a style, read from its name or chosen by you
-and saved. So for a family whose names say nothing: place a file, save, then choose the family and save again.
+A family is offered as a font as soon as one of its files has a weight and a style, read from its name or chosen by
+you on the screen. So for a family whose names say nothing, place a file, choose the family and save once. The preview
+does not load a file that you have placed until you save.
 
-If two files of a family have the same weight and style, one is used and the screen says which.
+If two files of a family have the same weight and style, one is used, and a line under the family's name says which. The
+other file has the note "Another file has this weight and style. Choose another, or remove one of the files."
 
 ### After you add or remove files {#after-you-add-or-remove-files}
 
-`_values.scss` lists the files of each family, and only Save rewrites that list. Save is offered only when something on
-the screen has changed, and a new or removed file alone does not count. If your change needs nothing else, change any
-value, save, change it back and save again.
+`_values.scss` lists the files of each family, and only Save rewrites that list. After you add or remove files, reload
+the screen. When a Save would now write another list, "Save" is available without any other change, and the screen says:
+"The fonts folder has changed since the last Save. Save to use the fonts as they are now." A new file that has no weight
+and style yet does not count until you [place it](#place-a-file).
 
 A font file is served after the next build or Save. Only the families chosen as the text, heading or code font are
 loaded by the stylesheet.
@@ -159,7 +163,8 @@ loaded by the stylesheet.
 until the next good build. The same happens when `./mvnw process-resources` fails while the site is running.
 
 A font that is chosen in `_values.scss` but not listed there, for instance after you typed its name by hand, stops the
-build with `The font '...' is chosen but not declared.` Put the family's files in place and follow
-[After you add or remove files](#after-you-add-or-remove-files), or choose another font on the screen and save.
+build with `The font '...' is chosen but not declared.` Put the family's files in its folder if they are not there,
+reload the screen, place a file if no name says a weight or style, and save. Or choose another font on the screen and
+save.
 
 Next: [Using the values in your Sass](/design/sass).
