@@ -8,8 +8,9 @@ The other repositories:
 
 - [`aquila-cms`](https://github.com/Aquila-Dev-HQ/aquila-cms): the platform, the CMS itself.
 - [`aquila-page`](https://github.com/Aquila-Dev-HQ/aquila-page): the pages module.
+- [`aquila-design`](https://github.com/Aquila-Dev-HQ/aquila-design): the design system module.
 - [`aquila-cli`](https://github.com/Aquila-Dev-HQ/aquila-cli): the `aquila` command-line tool, which creates and runs sites.
-- [`aquila-demo`](https://github.com/Aquila-Dev-HQ/aquila-demo): a complete site using the platform and every module.
+- [`aquila-demo`](https://github.com/Aquila-Dev-HQ/aquila-demo): a complete site using the platform and the pages module.
 
 Licence: Apache License 2.0 (see [`LICENSE`](LICENSE)).
 
