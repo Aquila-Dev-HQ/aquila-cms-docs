@@ -98,7 +98,8 @@ The screen refuses `transparent` and `currentColor`, `color()`, and anything com
 
 `$shadow` is `none`, or one to four box shadows separated by commas. Each has two to four lengths next to each other (`0`,
 or a number with `px`, `rem` or `em`), and at most one `inset` and one colour before or after them. Unlike the lengths
-above, the offsets and the spread may be negative, such as `-2px`. In the file it is written in quotes:
+above, the offsets and the spread may be negative, such as `-2px`. A blur, the third length, must not be negative: CSS
+does not allow it, and the screen does not check it. In the file it is written in quotes:
 
 ```scss
   $shadow: '0 1px 2px rgb(0 0 0 / 0.1), inset 0 0 0 1px #0000001a',

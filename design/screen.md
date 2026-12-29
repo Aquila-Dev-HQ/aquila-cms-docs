@@ -172,8 +172,11 @@ until the next good build. The same happens when `./mvnw process-resources` fail
 A font that is chosen in `_values.scss` but not listed there, for instance after you typed its name by hand, stops the
 build with `The font '...' is chosen but not declared.`
 
-- **If the site does not start**, because `aquila run` compiles the Sass first, there is no screen to fix it in. Set the
-  font back to `'system-sans'` in `_values.scss`, start the site, then choose your font on the screen and save.
+- **If the site does not start**, because `aquila run` compiles the Sass first, there is no screen to fix it in. In
+  `_values.scss`, set the font you typed back to a built-in one, whether it is the text, heading or code font, such as
+  `'system-sans'`, or `'system-mono'` for code. Start the site with the
+  [Design screen switched on](/design/overview#switch-on-the-design-screen), then choose your font there and save. A
+  family whose file names say nothing is offered only once you have placed a file.
 - **If the site is running**, put the family's files in its folder if they are not there, reload the screen, place a file
   if no name says a weight or style, and save. Or choose another font and save.
 

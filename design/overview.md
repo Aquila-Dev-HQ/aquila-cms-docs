@@ -130,7 +130,7 @@ as `src/main/resources/static/index.html` or a template of yours:
 ```
 
 The `index.html` that `aquila new` writes styles itself in a `<style>` block, and so does the page template that
-`--with page` adds:
+`--with page` adds, `src/main/resources/templates/pages/content.html`:
 
 ```css
 body { max-width: 40rem; margin: 0 auto; padding: 4rem 1rem; font: 1rem/1.6 system-ui, sans-serif; }
@@ -152,7 +152,8 @@ aquila run
 ```
 
 The build compiles the Sass before the site starts, and `http://localhost:8080/css/site.css` answers with your
-stylesheet. `./mvnw package` compiles it too and puts it in the jar, so a running jar needs no Sass compiler.
+stylesheet (for a site on another port, see [Another port](/start/installation#another-port)). `./mvnw package` compiles
+it too and puts it in the jar, so a running jar needs no Sass compiler.
 
 **The first build downloads the Sass compiler**, Dart Sass 2.3.0, so it needs the network. Maven's offline option (`-o`)
 does not stop this download. The compiler is kept outside your site and outside `~/.m2`: the downloaded archive (about
@@ -176,7 +177,8 @@ AQUILA_DESIGN_EDITOR_ENABLED=true aquila run
 ```
 
 Log in to the admin at `http://localhost:8080/cms/admin/`: the sidebar has "Design". Start the site without the variable
-and the screen is gone.
+and the screen is gone. If your site runs on [another port](/start/installation#another-port), use that one in the
+address.
 
 **Never set it where the built jar runs.** Do not put the property in `application.yml`, which goes into the jar. A site
 that has it and is started in a folder that is not a site's source folder does not start, and says:
