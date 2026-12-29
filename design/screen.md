@@ -17,17 +17,17 @@ Log in to the admin and choose "Design" in the sidebar. Never switch it on where
 
 ## What is on it
 
-The values are in six sections: "Colours", "Spacing", "Corner radius", "Typography", "Layout" and "Shadows".
+The values are in six sections: "Colors", "Spacing", "Corner radius", "Typography", "Layout" and "Shadows".
 
 - **Colours** have a field for the [colour as text](/design/values#colours), a swatch and a colour picker. The picker
   works in hex, so for another form it shows black; the text field is what counts.
-- **Your own colours** are under the built-in ones: "Add a colour" gives a row with "Name" and "Value", and "Remove"
+- **Your own colours** are under the built-in ones: "Add a color" gives a row with "Name" and "Value", and "Remove"
   takes a row away ([the rules for a name](/design/values#colours-of-your-own)).
 - **An optional value** that you leave empty is marked "derived" and shows what it comes out as.
 - **The shadow** has a text field and the buttons "None", "Soft" and "Strong", which fill it in.
 - **Fonts** are chosen from the three built-in ones and [yours](#fonts).
 - **"Preview"** shows headings, text, buttons, a card and your colours drawn with the values as you edit them. The
-  line under it reads: "Shades and text-on-colour are estimates until you save. A font file placed here is not loaded
+  line under it reads: "Shades and text-on-color are estimates until you save. A font file placed here is not loaded
   until then, so the preview may show another font."
 
 "Reset" goes back to the values as they were last loaded or saved. "Save" is available when something on the screen
@@ -37,24 +37,30 @@ compile that failed.
 
 ## What Save does {#what-save-does}
 
-1. It reads `_values.scss` again. If the file [cannot be read](#the-values-file), nothing is written. The screen then
-   shows the file instead of your values, and what you had not saved is lost.
+1. It reads `_values.scss` again. If the file [cannot be read](#the-values-file), or has changed since the screen read
+   it, nothing is written ([what you see then](#changed-file)).
 2. It checks every value. If one is wrong, nothing is written and the message is at its field.
 3. It writes `src/main/sass/_values.scss`, the only file of your code that it changes.
 4. It compiles, by running your site's own Maven Wrapper (`./mvnw -q -o process-resources`). This takes a few seconds,
    and works without the network once the site has been built on the machine. A build that takes longer than 60 seconds
-   is stopped.
+   is stopped. A build that cannot be run or followed is reported as a compile that failed, with the reason in its
+   output.
+
+The build gets the environment of the running site. So if the site runs with a setting that only one process can use,
+such as a debugger port fixed in `JAVA_TOOL_OPTIONS`, every Save fails to compile.
 
 When it says "Saved and compiled", reload a page of your site to see the change.
 
 ## The values file {#the-values-file}
 
-Save writes the whole of `_values.scss` from what is on the screen. So:
+Save writes the whole of `_values.scss` from what is on the screen. After the first Save the file holds every value,
+defaults included; only an optional value that you left empty is not in it. So:
 
 - **Commit it** to version control, with your font files.
 - **Comments that you write in it are not kept.**
-- **After you edit the file by hand, reload the screen.** A screen that was loaded before your edit writes its own values
-  over yours.
+- **After you edit the file by hand, reload the screen.** A screen that read the file before your edit
+  [refuses to save](#changed-file).
+- **A family that you write into `$font-families` by hand, with no folder of files, is removed** at the next Save.
 
 The screen reads the file when it is one `@forward 'aquila/design/tokens'` statement, with or without `with (...)`,
 holding names from [Values](/design/values), `$colors` and `$font-families`, each at most once and each a plain value.
@@ -64,6 +70,18 @@ With anything else in it (an unknown name, a calculation, a second statement), t
 `src/main/sass/_values.scss` cannot be read as design values, lists why, and shows the file. It offers nothing to save,
 so the file is not touched. Change the file as the list says, then reload the screen. Sass of your own belongs in
 [another file](/design/sass).
+
+### When the file changed under the screen {#changed-file}
+
+If `_values.scss` has changed since the screen read it, by hand, by version control or by a Save from another window,
+Save writes nothing and says: "Nothing was saved: the values file has changed since this screen read it. Copy the
+changes you want to keep, then load the file again." Your changes stay on the screen, and another Save is refused too.
+"Load the file again" puts what the file holds in place of them.
+
+If the file can no longer be read as design values, the screen shows it instead of your values, under "Nothing was
+saved, and the changes on this screen are gone: the values file can no longer be read." If the screen cannot load the
+file at all after the refusal, it says: "Nothing was saved: the values file has changed or cannot be read any more. Copy
+the changes you want to keep, then load the file again."
 
 ## Fonts {#fonts}
 
@@ -86,7 +104,8 @@ src/main/resources/static/fonts/
   `system-sans`, `system-serif` or `system-mono`.
 - Only WOFF2 is read. A `.ttf`, `.otf`, `.woff` or `.eot` file, a folder inside a family's folder and a link are reported
   on the screen and left out. Other files, such as a licence text, are ignored.
-- A `.woff2` file directly in `fonts/`, outside a family's folder, is ignored without a message.
+- A `.woff2` file directly in `fonts/` is not read, and the screen says under "Typography":
+  "`<file>.woff2` is not read; a font file belongs in a folder that is named after its font family."
 - A file name must not hold `'`, `"`, `\`, `#`, `{`, `}`, `?` or `%`.
 
 Then reload the screen.
@@ -162,7 +181,8 @@ loaded by the stylesheet.
 | What you see | What to do |
 |---|---|
 | "`src/main/sass/_values.scss` cannot be read as design values." | Fix [the file](#the-values-file) as the list under the message says, then reload |
-| "Saved, but the styles did not compile", with the build's output | `_values.scss` has been written. Read the output for Sass's `Error:` line, fix the cause (often a Sass file of yours) and press Save again. It stays available until you reload the screen; after that, compile with `./mvnw -q process-resources` |
+| "Saved, but the styles did not compile", with the build's output | `_values.scss` has been written. Read the output for Sass's `Error:` line or the reason the build could not run, fix the cause (often a Sass file of yours) and press Save again. It stays available until you reload the screen; after that, compile with `./mvnw -q process-resources` |
+| A message that begins "Nothing was saved" | See [When the file changed under the screen](#changed-file) |
 | "Not saved: see the messages at the fields." | Correct the values that have a message |
 | "Could not save: ..." or "Could not load the design values: ..." | Check that the site is still running and that you are still logged in, then try again |
 
@@ -170,14 +190,19 @@ loaded by the stylesheet.
 until the next good build. The same happens when `./mvnw process-resources` fails while the site is running.
 
 A font that is chosen in `_values.scss` but not listed there, for instance after you typed its name by hand, stops the
-build with `The font '...' is chosen but not declared.`
+build with:
 
-- **If the site does not start**, because `aquila run` compiles the Sass first, there is no screen to fix it in. In
-  `_values.scss`, set the font you typed back to a built-in one, whether it is the text, heading or code font, such as
-  `'system-sans'`, or `'system-mono'` for code. Start the site with the
-  [Design screen switched on](/design/overview#switch-on-the-design-screen), then choose your font there and save. A
-  family whose file names say nothing is offered only once you have placed a file.
-- **If the site is running**, put the family's files in its folder if they are not there, reload the screen, place a file
-  if no name says a weight or style, and save. Or choose another font and save.
+```text
+The font '<name>' is chosen but not declared. In src/main/sass/_values.scss, set it back to a built-in one, such as 'system-sans'. Saving in the Design screen declares the files in src/main/resources/static/fonts/<name>/; choose the font there.
+```
+
+1. In `_values.scss`, set the font you typed back to a built-in one, whether it is the text, heading or code font, such
+   as `'system-sans'`, or `'system-mono'` for code. A site that does not start, because `aquila run` compiles the Sass
+   first, can start again after this.
+2. Put the family's files in `src/main/resources/static/fonts/<name>/` if they are not there.
+3. Start the site with the [Design screen switched on](/design/overview#switch-on-the-design-screen), or reload the
+   screen if the site is already running.
+4. Choose your font on the screen and save. A family whose file names say nothing is offered only once you have placed a
+   file.
 
 Next: [Using the values in your Sass](/design/sass).

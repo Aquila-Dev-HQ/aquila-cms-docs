@@ -76,7 +76,8 @@ first two, and refuses them when you save. A file with `transparent` it
 | Colour | the `$color-...` values and your own colours | See [Colours](#colours) |
 | Shadow | `$shadow` | See [The shadow](#the-shadow) |
 
-The four breakpoints must share one unit, and each must be wider than the one before it.
+The four breakpoints must share one unit, and each must be wider than the one before it. A value or a colour's name of
+more than 500 characters is refused.
 
 The three `system-` fonts are lists of fonts that a reader's device already has, so nothing is downloaded. Choose a font
 of your own on the screen, not by typing its name in the file: Save also writes the list of its files, without which the
@@ -118,7 +119,9 @@ The eight colours above are built in. Add the ones your brand needs in `$colors`
 ```
 
 A name is a lower-case letter followed by at most 39 lower-case letters, digits or hyphens. It may not end in `-light`
-or `-dark`, which name a colour's shades, and may not be the name of a built-in colour.
+or `-dark`, which name a colour's shades, and may not be the name of a built-in colour. Written by hand, a name that
+breaks either of these two rules stops the build: `accent-dark` would otherwise take the place of the darker shade of
+`accent`.
 
 Each colour of your own gets what a built-in one gets: a lighter and a darker shade, a text colour to put on it, four
 custom properties (below), and [`named-color`](/design/sass#functions) in Sass.

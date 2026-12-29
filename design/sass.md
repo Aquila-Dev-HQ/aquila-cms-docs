@@ -29,7 +29,9 @@ and add the file to what is compiled:
 
 `values` passes on everything of `aquila/design/tokens`, the module's file of variables, functions and the mixin, with
 your values in place. Load `values` rather than `aquila/design/tokens`: in a stylesheet of its own the latter has the
-defaults, and once you have set a value, loading it before `values` stops the build.
+defaults, and once you have set a value, loading it before `values` stops the build. For the same reason, give values in
+`_values.scss` only: `@use 'aquila/design' with (...)` after your values are loaded fails with Sass's message
+`This module was already loaded, so it can't be configured using "with".`
 
 `values` writes no CSS. So a second stylesheet, such as `src/main/sass/shop.scss` (served as `/css/shop.css`), can load
 it without repeating the custom properties of `site.css`. A file whose name begins with `_` is not compiled by itself.
@@ -47,10 +49,10 @@ name. `design.$font-families` is the map of your font families, which the Design
 hundreds, or `100 900` for a variable font), a style (`normal` or `italic`) and the path inside the folder.
 
 ```scss
-  $font-families: ('Inter': ((weight: 400, style: normal, file: 'Inter/Inter-Regular.woff2'),)),
+  $font-families: ('Inter': ((weight: 400, style: normal, file: 'Inter/Inter-Regular.woff2'))),
 ```
 
-A list with one file needs the comma after it, as here.
+A list with one file needs no comma after that file.
 
 ## Functions {#functions}
 
@@ -59,10 +61,10 @@ A list with one file needs the comma after it, as here.
 | `space($steps)` | `$space` times the number |
 | `radius($size)` | The radius: `small`, `base` (the default) or `large` |
 | `named-color($name)` | A built-in colour or one of your own, by name |
-| `light($colour)`, `dark($colour)` | The lighter and darker shade of a colour |
-| `on($colour)` | White or near-black, whichever contrasts more with the colour |
+| `light($color)`, `dark($color)` | The lighter and darker shade of a colour |
+| `on($color)` | White or near-black, whichever contrasts more with the colour |
 | `heading-size($level)` | The size of `h1` to `h6`, from the number 1 to 6 |
-| `font-stack($key, $fallback)` | The `font-family` list of a font; the fallback is one of the `system-` names |
+| `font-stack($key, $fallback)` | The `font-family` list of a font; the fallback is one of the `system-` names, `system-sans` if you give none |
 
 A colour of your own, here `accent`, has to be in [`$colors`](/design/values#colours-of-your-own):
 
@@ -87,8 +89,10 @@ A colour of your own, here `accent`, has to be in [`$colors`](/design/values#col
 }
 ```
 
-With `named-color` and `radius`, as with the `breakpoint` mixin below, a name that does not exist stops the build and
-lists those that do.
+A colour or radius that does not exist stops the build, and the message lists those that do. So does a heading level
+outside 1 to 6, a fallback that is not a `system-` name, and a name that the `breakpoint` mixin below does not know. A
+font that is neither built in nor declared stops it with the
+["chosen but not declared"](/design/screen#when-something-goes-wrong) message.
 
 ## The breakpoint mixin {#breakpoint}
 
