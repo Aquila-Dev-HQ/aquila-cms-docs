@@ -35,6 +35,15 @@ export default [
     ],
   },
   {
+    text: 'Design system',
+    items: [
+      { text: 'Overview and installing', link: '/design/overview' },
+      { text: 'Values', link: '/design/values' },
+      { text: 'The Design screen', link: '/design/screen' },
+      { text: 'Using the values in your Sass', link: '/design/sass' },
+    ],
+  },
+  {
     text: 'Going further',
     items: [
       { text: 'Extending a type', link: '/further/extending-a-type' },

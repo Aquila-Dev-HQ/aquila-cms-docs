@@ -21,6 +21,9 @@ an admin at `/cms/admin/` in which its content is edited.
   CMS what to show. See [Content types](/basics/content-types).
 - **The pages module**, `aquila-page`, which you add if you want it: pages with their own URLs, drawn from templates you
   write. See [Pages](/pages/overview).
+- **The design system module**, `aquila-design`, which you add if you want it: design values in Sass that your site's
+  build compiles into a stylesheet, and an admin screen for editing them during development. See
+  [Design system](/design/overview).
 
 ## What you need to know
 
@@ -37,7 +40,7 @@ What your machine needs is on [Installation](/start/installation).
 - A single Aquila version that picks matching versions of every module.
 - Restarting the site when a file changes.
 - A front end for a new site.
-- Modules other than `page`, and Gradle: a site is a Maven project.
+- A tool option that adds a module other than `page`, and Gradle: a site is a Maven project.
 - A documented way to give a template the address of a picture that belongs to your own type.
 - A page per item of a type.
 

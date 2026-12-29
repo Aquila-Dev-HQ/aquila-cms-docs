@@ -51,4 +51,4 @@ A template is made in the admin, so a mistake in one can't stop the site from st
 | A slot is only in the file, or only in the template | Nothing is drawn for it. The template's form has a hint. |
 | There is no template yet | The page form has none to pick, so no page can be saved. [Make one](/pages/templates#the-template-in-the-admin). |
 
-Next: [Extending a type](/further/extending-a-type).
+Next: [Design system: overview and installing](/design/overview).

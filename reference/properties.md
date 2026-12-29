@@ -15,5 +15,7 @@ ones you change first.
 | `aquila.cms.public-base-url` | none | Base URL used to build absolute media URLs in the public API (if unset, root-relative `/cms/media/...` URLs are returned). |
 | `aquila.cms.cors.allowed-origins` | empty (CORS off) | Origins allowed to make cross-origin GET reads of the public API (`/cms/api/content`, `/cms/api/types`, `/cms/media`). Admin endpoints never get CORS. |
 | `aquila.page.enabled` | `true` | Only with the `aquila-page` module: set `false` to switch pages off (see [Switching it off](/pages/overview#switching-it-off)). It is off as well when `aquila.cms.enabled` is `false`. |
+| `aquila.design.editor.enabled` | `false` | Only with the `aquila-design` module: `true` switches on the [Design screen](/design/screen), which writes into your site's code. For a developer's machine only ([Switch on the Design screen](/design/overview#switch-on-the-design-screen)). |
+| `aquila.design.editor.site-directory` | empty | Only with the `aquila-design` module: the source folder of the site that the Design screen writes to. A relative path, or none, starts at the folder the application runs in. |
 
 Next: [API reference](/reference/api).
