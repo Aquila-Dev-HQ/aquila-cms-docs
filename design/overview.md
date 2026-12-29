@@ -4,14 +4,17 @@ After this page you know what the design system module gives you, and you can ad
 link its stylesheet from a page and switch on the Design screen.
 
 `aquila-design` is the design system module of Aquila CMS: your site's design values are written in Sass (a language
-that compiles to CSS), and your site's own build compiles them into one stylesheet.
+that compiles to CSS), and your site's own build compiles them into one stylesheet. Version 0.1.0 is built for the
+platform's release 0.1.0.
 
 ## What you get
 
 - **[29 values](/design/values)** for colours, spacing, corner radius, typography, layout and a shadow, each with a
   default, and colours and fonts of your own.
-- **A stylesheet**, `/css/site.css`, with every value as a CSS custom property, the `@font-face` rules of your fonts, and
-  a small set of base styles for text, headings, links, code and focus. The base styles use no class names.
+- **A stylesheet**, `/css/site.css`, with the values as CSS custom properties, the `@font-face` rules of your fonts, and
+  a small set of base styles for text, headings, links, code and focus. The base styles also reset a few things: `body`
+  gets no margin, widths include padding and border (`box-sizing: border-box`), and no image is wider than what holds it.
+  They use no class names.
 - **[Functions and a mixin](/design/sass)** for stylesheets of your own.
 - **[The Design screen](/design/screen)** in the admin, which edits the values, shows a preview, writes them into your
   site's code and compiles it. It runs only on a developer's machine, and only when you switch it on.
@@ -126,6 +129,22 @@ as `src/main/resources/static/index.html` or a template of yours:
 <link rel="stylesheet" href="/css/site.css">
 ```
 
+The `index.html` that `aquila new` writes styles itself in a `<style>` block, and so does the page template that
+`--with page` adds:
+
+```css
+body { max-width: 40rem; margin: 0 auto; padding: 4rem 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+```
+
+(The template has other numbers, and a rule for images.) Where the block and the stylesheet set the same thing, the one
+that comes later in the `<head>` wins. So put the `<link>` **before** `<style>`, and delete the `font: ...;` part from
+the block: the page stays centred, and its text follows your design values. With the link after the block, the page
+moves to the left, because the base styles give `body` no margin. You can also delete the whole block, and then the page
+has the full width.
+
+A file of your own at `src/main/resources/static/css/site.css` would be overwritten in `target/classes` by the compiled
+one, so give it another name.
+
 ### Run the site
 
 ```sh
@@ -178,7 +197,6 @@ The two properties are listed on [Properties](/reference/properties).
 - **One theme.** There is no dark mode, and no values for a single component.
 - **WOFF2 fonts only.**
 - **Saving compiles without the network**, so it works once the site has been built on the machine.
-- **Not tried:** the two build steps in an IDE's own build, and the Design screen in a site started with
-  `./mvnw spring-boot:run` or from an IDE.
+- **Not tried:** the two build steps in an IDE's own build, and the Design screen in a site started from an IDE.
 
 Next: [Values](/design/values).

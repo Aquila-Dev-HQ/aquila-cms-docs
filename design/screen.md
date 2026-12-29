@@ -27,15 +27,18 @@ The values are in six sections: "Colours", "Spacing", "Corner radius", "Typograp
 - **The shadow** has a text field and the buttons "None", "Soft" and "Strong", which fill it in.
 - **Fonts** are chosen from the three built-in ones and [yours](#fonts).
 - **"Preview"** shows headings, text, buttons, a card and your colours drawn with the values as you edit them. The
-  shades and the text colours in it are estimates until you save.
+  line under it reads: "Shades and text-on-colour are estimates until you save. A font file placed here is not loaded
+  until then, so the preview may show another font."
 
 "Reset" goes back to the values as they were last loaded or saved. "Save" is available when something on the screen
-has changed, which "Unsaved changes" tells you, when [the fonts folder has changed](#after-you-add-or-remove-files), and
-after a compile that failed.
+has changed, which "Unsaved changes" tells you, when
+[the fonts folder and the values file differ](#after-you-add-or-remove-files), and, until you reload the screen, after a
+compile that failed.
 
 ## What Save does {#what-save-does}
 
-1. It reads `_values.scss` again. If the file [cannot be read](#the-values-file), nothing is written.
+1. It reads `_values.scss` again. If the file [cannot be read](#the-values-file), nothing is written. The screen then
+   shows the file instead of your values, and what you had not saved is lost.
 2. It checks every value. If one is wrong, nothing is written and the message is at its field.
 3. It writes `src/main/sass/_values.scss`, the only file of your code that it changes.
 4. It compiles, by running your site's own Maven Wrapper (`./mvnw -q -o process-resources`). This takes a few seconds,
@@ -83,6 +86,7 @@ src/main/resources/static/fonts/
   `system-sans`, `system-serif` or `system-mono`.
 - Only WOFF2 is read. A `.ttf`, `.otf`, `.woff` or `.eot` file, a folder inside a family's folder and a link are reported
   on the screen and left out. Other files, such as a licence text, are ignored.
+- A `.woff2` file directly in `fonts/`, outside a family's folder, is ignored without a message.
 - A file name must not hold `'`, `"`, `\`, `#`, `{`, `}`, `?` or `%`.
 
 Then reload the screen.
@@ -134,8 +138,7 @@ Choose both and save. What you chose is kept in `_values.scss`, and you can chan
 was read from its name.
 
 A family is offered as a font as soon as one of its files has a weight and a style, read from its name or chosen by
-you on the screen. So for a family whose names say nothing, place a file, choose the family and save once. The preview
-does not load a file that you have placed until you save.
+you on the screen. So for a family whose names say nothing, place a file, choose the family and save once.
 
 If two files of a family have the same weight and style, one is used, and a line under the family's name says which. The
 other file has the note "Another file has this weight and style. Choose another, or remove one of the files."
@@ -143,9 +146,13 @@ other file has the note "Another file has this weight and style. Choose another,
 ### After you add or remove files {#after-you-add-or-remove-files}
 
 `_values.scss` lists the files of each family, and only Save rewrites that list. After you add or remove files, reload
-the screen. When a Save would now write another list, "Save" is available without any other change, and the screen says:
-"The fonts folder has changed since the last Save. Save to use the fonts as they are now." A new file that has no weight
-and style yet does not count until you [place it](#place-a-file).
+the screen. Whenever a Save would write another list than the file holds (after you added or removed files, edited
+`$font-families` by hand, or before there is a values file), "Save" is available without any other change, and the screen
+says: "The fonts folder and the values file do not hold the same fonts. Save to use the fonts as they are in the folder."
+A new file that has no weight and style yet does not count until you [place it](#place-a-file).
+
+If you removed the folder of a family that is chosen, Save is refused with "is not one of the fonts on offer" until you
+choose another font.
 
 A font file is served after the next build or Save. Only the families chosen as the text, heading or code font are
 loaded by the stylesheet.
@@ -155,7 +162,7 @@ loaded by the stylesheet.
 | What you see | What to do |
 |---|---|
 | "`src/main/sass/_values.scss` cannot be read as design values." | Fix [the file](#the-values-file) as the list under the message says, then reload |
-| "Saved, but the styles did not compile", with the build's output | `_values.scss` has been written. Read the output for Sass's `Error:` line, fix the cause (often a Sass file of yours) and press Save again, which stays available |
+| "Saved, but the styles did not compile", with the build's output | `_values.scss` has been written. Read the output for Sass's `Error:` line, fix the cause (often a Sass file of yours) and press Save again. It stays available until you reload the screen; after that, compile with `./mvnw -q process-resources` |
 | "Not saved: see the messages at the fields." | Correct the values that have a message |
 | "Could not save: ..." or "Could not load the design values: ..." | Check that the site is still running and that you are still logged in, then try again |
 
@@ -163,8 +170,11 @@ loaded by the stylesheet.
 until the next good build. The same happens when `./mvnw process-resources` fails while the site is running.
 
 A font that is chosen in `_values.scss` but not listed there, for instance after you typed its name by hand, stops the
-build with `The font '...' is chosen but not declared.` Put the family's files in its folder if they are not there,
-reload the screen, place a file if no name says a weight or style, and save. Or choose another font on the screen and
-save.
+build with `The font '...' is chosen but not declared.`
+
+- **If the site does not start**, because `aquila run` compiles the Sass first, there is no screen to fix it in. Set the
+  font back to `'system-sans'` in `_values.scss`, start the site, then choose your font on the screen and save.
+- **If the site is running**, put the family's files in its folder if they are not there, reload the screen, place a file
+  if no name says a weight or style, and save. Or choose another font and save.
 
 Next: [Using the values in your Sass](/design/sass).

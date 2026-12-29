@@ -24,7 +24,7 @@ A value you do not list has its default. When you edit by hand, write plain valu
 
 | Name | What it is | Default | Optional |
 |---|---|---|---|
-| `$color-primary` | Main colour; links in the base styles | `#2f5d8a` | no |
+| `$color-primary` | Main colour; links and the focus outline in the base styles | `#2f5d8a` | no |
 | `$color-secondary` | Second colour | `#6b4f9e` | no |
 | `$color-text` | Text | `#1c1f23` | no |
 | `$color-background` | Page background | `#ffffff` | no |
@@ -63,17 +63,24 @@ size that you set changes that level only.
 
 ## What a value may look like
 
-| Kind | Which values | What is accepted |
+This section says what the [Design screen](/design/screen) accepts. The build does not check all of it: written by hand,
+`$heading-scale: 3`, breakpoints with mixed units and `transparent` all compile. The screen still opens a file with the
+first two, and refuses them when you save. A file with `transparent` it
+[cannot read](/design/screen#the-values-file).
+
+| Kind | Which values | What the screen accepts |
 |---|---|---|
 | Length | `$space`, both kinds of radius, all font sizes, `$content-width`, the breakpoints | A number of 0 or more followed by `px` or `rem`. Write `0px`, not `0` |
 | Number | `$heading-scale` | A number from 1 to 2, without a unit |
-| Font | `$font-text`, `$font-heading`, `$font-code` | `system-sans`, `system-serif`, `system-mono`, or the name of one of [your fonts](/design/screen#fonts), in quotes |
+| Font | `$font-text`, `$font-heading`, `$font-code` | `system-sans`, `system-serif`, `system-mono`, or one of [your fonts](/design/screen#fonts) |
 | Colour | the `$color-...` values and your own colours | See [Colours](#colours) |
 | Shadow | `$shadow` | See [The shadow](#the-shadow) |
 
 The four breakpoints must share one unit, and each must be wider than the one before it.
 
-The three `system-` fonts are lists of fonts that a reader's device already has, so nothing is downloaded.
+The three `system-` fonts are lists of fonts that a reader's device already has, so nothing is downloaded. Choose a font
+of your own on the screen, not by typing its name in the file: Save also writes the list of its files, without which the
+build stops.
 
 ### Colours {#colours}
 
@@ -84,20 +91,20 @@ The three `system-` fonts are lists of fonts that a reader's device already has,
 | `rgb()`, `rgba()`, `hsl()`, `hsla()`, with spaces or with commas | `rgb(47 93 138)`, `rgba(47, 93, 138, 0.5)`, `hsl(210 49% 36%)` |
 | `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()`, with spaces | `oklch(46% 0.09 250)`, `lab(38% -4 -30 / 50%)` |
 
-Refused: `transparent` and `currentColor`, `color()`, and anything computed inside a function, such as `calc()`, `var()`
-or `none`. The reason: the screen must be able to read the file back, and a value must not be able to add Sass.
+The screen refuses `transparent` and `currentColor`, `color()`, and anything computed inside a function, such as
+`calc()`, `var()` or `none`. The reason: the screen must be able to read the file back, and a value must not be able to add Sass.
 
 ### The shadow {#the-shadow}
 
 `$shadow` is `none`, or one to four box shadows separated by commas. Each has two to four lengths next to each other (`0`,
-or a number with `px`, `rem` or `em`), and at most one `inset` and one colour before or after them. In the file it is
-written in quotes:
+or a number with `px`, `rem` or `em`), and at most one `inset` and one colour before or after them. Unlike the lengths
+above, the offsets and the spread may be negative, such as `-2px`. In the file it is written in quotes:
 
 ```scss
   $shadow: '0 1px 2px rgb(0 0 0 / 0.1), inset 0 0 0 1px #0000001a',
 ```
 
-Anything else is refused for the same reason as with colours.
+The screen refuses anything else, for the same reason as with colours.
 
 ## Colours of your own {#colours-of-your-own}
 
@@ -142,7 +149,7 @@ custom properties (below), and [`named-color`](/design/sass#functions) in Sass.
 }
 ```
 
-The breakpoints have no custom property, because CSS does not take one in a media query. Use the
-[`breakpoint` mixin](/design/sass#breakpoint).
+The breakpoints and `$heading-scale` have no custom property. CSS does not take one in a media query, so for the
+breakpoints use the [`breakpoint` mixin](/design/sass#breakpoint). What the scale gives is in the heading sizes.
 
 Next: [The Design screen](/design/screen).

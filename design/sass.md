@@ -29,7 +29,7 @@ and add the file to what is compiled:
 
 `values` passes on everything of `aquila/design/tokens`, the module's file of variables, functions and the mixin, with
 your values in place. Load `values` rather than `aquila/design/tokens`: in a stylesheet of its own the latter has the
-defaults, and loading it before `values` stops the build.
+defaults, and once you have set a value, loading it before `values` stops the build.
 
 `values` writes no CSS. So a second stylesheet, such as `src/main/sass/shop.scss` (served as `/css/shop.css`), can load
 it without repeating the custom properties of `site.css`. A file whose name begins with `_` is not compiled by itself.
@@ -40,6 +40,17 @@ Compile with `./mvnw -q process-resources`.
 
 Every [value](/design/values#the-values) is a variable, such as `design.$color-primary` or `design.$content-width`. An
 optional value that you did not set is `null`: use `radius` and `heading-size` below, which give the value that applies.
+
+Two more variables hold lists. `design.$colors` is the map of [your own colours](/design/values#colours-of-your-own), by
+name. `design.$font-families` is the map of your font families, which the Design screen writes from your
+[fonts folder](/design/screen#fonts): for each family a list of its files, each with a weight (`100` to `900` in
+hundreds, or `100 900` for a variable font), a style (`normal` or `italic`) and the path inside the folder.
+
+```scss
+  $font-families: ('Inter': ((weight: 400, style: normal, file: 'Inter/Inter-Regular.woff2'),)),
+```
+
+A list with one file needs the comma after it, as here.
 
 ## Functions {#functions}
 
@@ -76,7 +87,8 @@ A colour of your own, here `accent`, has to be in [`$colors`](/design/values#col
 }
 ```
 
-A name that does not exist stops the build and lists those that do.
+With `named-color` and `radius`, as with the `breakpoint` mixin below, a name that does not exist stops the build and
+lists those that do.
 
 ## The breakpoint mixin {#breakpoint}
 
