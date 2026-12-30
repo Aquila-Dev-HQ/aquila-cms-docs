@@ -61,14 +61,24 @@ after the class:
 
 ```text
 Page block B asked for the view "V", which does not exist; create F. It was drawn with D.
-Page block B asked for the view "V", which is not a view name: only letters, digits, - and _ between single slashes. It was drawn with D.
+Page block B asked for the view "V", which is not a view name: at most 200 of the characters a-z, A-Z, 0-9, - and _, with single slashes between the parts. It was drawn with D.
 ```
 
 - **For a view that does not exist**, create the file `F`, or correct the name in the code. A file added under `src/`
   while the site runs is used once the build has copied it: `./mvnw -q process-resources`.
-- **For a refused name**, give a name of the [right shape](/pages/blocks#another-view-for-a-block). The second warning
-  is also what a name of more than 200 characters gets. A long name is cut short in the log.
+- **For a refused name**, give a name of the [right shape](/pages/blocks#another-view-for-a-block): at most 200 of the
+  characters `a-z`, `A-Z`, `0-9`, `-` and `_`, with single slashes between the parts. So an accented letter is refused.
+  A long name is cut short in the log.
 - **Each is written once** for a block class and a name, until the site restarts, however often the page is visited. It
   names the class, not the page.
+
+After 1,000 different warnings the log says so, once:
+
+```text
+Page blocks have asked for 1000 views that could not be used. Further such warnings are not logged until the site restarts.
+```
+
+If you see it, a block is probably building names from values it has not checked, and a name that fails from then on gets
+no warning of its own.
 
 Next: [Design system: overview and installing](/design/overview).

@@ -267,8 +267,8 @@ in `target/classes`.
   the module falls back to.
 - **A view name is the file's path as Thymeleaf knows it**: with Spring Boot's defaults, the path under `templates/`
   without `.html`. A `spring.thymeleaf.prefix` or `suffix` of your own takes their place.
-- **A view name may hold** the letters `a` to `z` in either case, digits, `-`, `_` and `/`, with no `/` at either end
-  and no two in a row, and be at most 200 characters long.
+- **A view name is at most 200 of the characters** `a-z`, `A-Z`, `0-9`, `-` and `_`, with single slashes between the
+  parts, which count towards the 200. So a name with an accented letter is refused.
 - **A name that is refused, or whose file does not exist,** gives [a warning](/pages/errors#named-view-warning) and the
   view named after the class.
 - **A view that exists has to work as a block's view.** Name a page template, with its `<aquila:slot>` tags, and the
@@ -281,7 +281,12 @@ in `target/classes`.
 - **A named view gets [the same](#what-a-blocks-view-gets) as any block view**, and is drawn inside the same element,
   `<div class="block block-hero">`.
 - **A module can check its views at startup.** The bean `BlockViews`, in `dev.aquilacms.page.block`, has `isViewName`
-  (whether a name has the right shape), `exists` (whether there is such a view) and `fileOf` (the file to create).
+  (whether a text has the shape of a view name), `exists` (whether a block that returns it from `viewName()` would be
+  drawn with it), both false for null, and `fileOf` (the path of the file to create, for any text, checked or not).
+- **A `viewName()` that your block already had is this method now.** From 0.2.0 the name belongs to the module. A
+  `protected` or `public String viewName()` with no parameters chooses the block's view, so what it returns is taken as
+  a view name. With another return type, or `static`, `private` or without an access word, the site no longer compiles.
+  Rename your method, or, where you want the usual view, have it return null.
 
 ## Blocks on a page
 

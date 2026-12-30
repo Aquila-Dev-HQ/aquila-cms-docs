@@ -66,7 +66,13 @@ ship one block, "Rich text".
 
 Change the module's version number to `0.2.0`. If your `pom.xml` has `<aquila-page.version>` under `<properties>`, as
 a site made with `--with page` does, change it there; if not, in the `<version>` of the `aquila-page` dependency.
-Nothing else changes: the platform stays at 0.1.0, there is no new migration, and your blocks look and behave as before.
+The platform stays at 0.1.0 and there is no new migration.
+
+**Look for a method called `viewName()`, with no parameters, in your own blocks.** The module now has a method of that
+name. A `protected` or `public String viewName()` of yours now chooses the block's view. With another return type, or
+`static`, `private` or without an access word, the site no longer compiles. Rename your method, or, where you want the
+usual view, have it return null (see [Another view for a block](/pages/blocks#another-view-for-a-block)). Without such
+a method, your blocks look and behave as before.
 
 New in 0.2.0, for the blocks that want them:
 
