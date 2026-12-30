@@ -102,15 +102,15 @@ The variant "K" of the block "B" has no template; create L
 - **No template**: create the file ([Add a variant](/components/variants#add-a-variant)), or take the line out of the
   configuration.
 
-This one also stops the start, and means that the site has version 0.1.0 of the pages module. The line begins with this
-text, and Java adds a note in brackets at its end:
+This one also stops the start, before anything else of the module runs. The site has version 0.1.0 of the pages module:
 
 ```text
-java.lang.IllegalAccessError: class dev.aquilacms.components.variant.Variants tried to access private method 'boolean dev.aquilacms.page.block.BlockViews.exists(java.lang.String)'
+aquila-components needs version 0.2.0 or later of aquila-page, and this site has an older one; set <aquila-page.version> in the site's pom.xml to 0.2.0
 ```
 
 Set `<aquila-page.version>` in `pom.xml` to `0.2.0`
-([What the components module needs](/components/overview#what-it-needs)).
+([What the components module needs](/components/overview#what-it-needs)). If your `pom.xml` has no such line, change the
+`<version>` in the dependency on `aquila-page`.
 
 While the site runs, there is one warning, given once for a block and a variant until the site restarts:
 

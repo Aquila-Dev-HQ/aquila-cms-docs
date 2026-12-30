@@ -28,8 +28,12 @@ Release 0.1.0 is on Maven Central, built for these releases:
 | The [design system module](/design/overview), `aquila-design` | 0.1.0 |
 
 **Version 0.1.0 of the pages module is not enough**, and it is the one that `aquila new --with page` writes. Set the
-version as shown below. With the old one the site does not start, and says that `Variants`
-[tried to access a private method](/pages/errors#components-module) of `BlockViews`.
+version as shown [below](#the-dependency). With the old one the site does not start, and
+[the message](/pages/errors#components-module) says what to change:
+
+```text
+aquila-components needs version 0.2.0 or later of aquila-page, and this site has an older one; set <aquila-page.version> in the site's pom.xml to 0.2.0
+```
 
 ## Install it
 
@@ -252,7 +256,8 @@ There is no property that chooses which blocks exist. The rows of your templates
   under "Button page": the link then follows the page when its address changes.
 - **A picture that is a link needs alternative text**, in the image and the logo row. It is set on the picture in the
   media library. Without it, the link has no name for a screen reader.
-- **Videos are YouTube's only.** See [Video](/components/blocks#video), also for the one setting that breaks them.
+- **Videos are YouTube's only.** See [Video](/components/blocks#video), also for what a site with a
+  `Content-Security-Policy` has to allow.
 - **The accordion's formatted text is cleaned when it is saved**, as every
   [rich text](/reference/api#behaviours-worth-knowing) is, and not again when the page is drawn. HTML that reaches the
   database in another way, such as an SQL script, is sent to visitors as it is.

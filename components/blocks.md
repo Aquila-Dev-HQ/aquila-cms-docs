@@ -54,15 +54,16 @@ message.
 
 ### Texts, pictures and lists
 
-- **"Text" is plain text.** HTML in it is shown as typed. The module's styles keep the line breaks; a
-  template of your own [needs a rule for that](/components/variants#styles-of-your-own). The accordion's text is the one
-  exception: it is formatted.
+- **"Text" is plain text.** HTML in it is shown as typed. The module's styles keep the line breaks, also in your copy of
+  a module's template, as long as the text has the module's class, such as `aq-hero__text`. A text without that class,
+  as in a variant of your own, [needs a rule for that](/components/variants#styles-of-your-own). The accordion's text is
+  the one exception: it is formatted.
 - **A picture** is chosen from the media library, which also holds PDFs. Where such a file is chosen as a picture,
   nothing is drawn. The picture's alternative text is the one it has in the library. A required picture that is missing
   is refused with `must not be null`.
 - **The cards, features, items, statistics and logos** are lists in the block's dialog. An empty list draws
-  nothing; a heading above it is still drawn. Neither is an item without its required fields. The CMS refuses to save
-  one, but an import or an SQL script can leave one in the database.
+  nothing; a heading above it is still drawn. An item without its required fields is not drawn either. The CMS
+  refuses to save one, but an import or an SQL script can leave one in the database.
 
 ## Hero {#hero}
 
@@ -199,9 +200,9 @@ Code in a box, in the site's code font, as it was typed. Nothing colours the cod
 | Caption | `caption` | At most 200 characters |
 | Variant | `variant` | |
 
-Another language is refused with `A language is letters, digits, +, # and -`, also when it is only too long. The
-language is written as a class on the `<code>` element too, such as `language-java`, which scripts that colour code look
-for. The module has no such script.
+Anything else is refused with `A language is at most 30 letters, digits, +, # and -`. The language is written as a class
+on the `<code>` element too, such as `language-java`, which scripts that colour code look for. The module has no such
+script.
 
 The one variant is Standard (`standard`), drawn by `aq-code-sample.html`.
 
@@ -453,14 +454,21 @@ https://www.youtube.com/shorts/ID
 https://youtu.be/ID
 ```
 
-`http://` works in place of `https://`, and `youtube.com` and `m.youtube.com` in place of `www.youtube.com`. Anything
-else, such as the address of a channel or of another video site, is refused with `Give the address of a YouTube
-video`. Only the shape of the address is checked, not whether the video exists. The player is loaded from
+`ID` is the video's id: exactly eleven letters, digits, `-` and `_`, such as `dQw4w9WgXcQ`. `http://` works in place of
+`https://`, and `youtube.com` and `m.youtube.com` in place of `www.youtube.com`.
+
+Anything else, such as the address of a channel, of a playlist or of another video site, is refused with
+`Give the address of a YouTube video`. So are the two addresses that YouTube gives for embedding a playlist or a
+channel's live video, `/embed/videoseries` and `/embed/live_stream`. A video that is opened from a playlist
+(`watch?v=ID&list=...`) works, without the playlist.
+
+Only the shape of the address is checked, not whether the video exists. The player is loaded from
 `www.youtube-nocookie.com`, YouTube's second address for embedding. The page never contains the address as it was typed.
 
-- **The player needs to know which site it is on.** Browsers tell it by themselves, in a header called the *referrer*.
-  If your site sends the header `Referrer-Policy: no-referrer`, they don't, and the player shows "Error 153" in place of
-  the video. Use another policy, such as `strict-origin-when-cross-origin`, on pages with videos.
+- **The player needs to know which site it is on.** Browsers tell it by themselves, in a header called the *referrer*,
+  unless your site sends the header `Referrer-Policy: no-referrer`. The module's template has them tell it on such a
+  site too, with `referrerpolicy="strict-origin-when-cross-origin"` on the `<iframe>`. Keep that in a template of your
+  own, or the player shows "Error 153" there in place of the video.
 - **With a `Content-Security-Policy` of your own** (a header that lists what a page may load), allow
   `https://www.youtube-nocookie.com` in `frame-src`.
 
@@ -494,7 +502,9 @@ Release | Date        | What is new
 0.2.0   | 30 December
 ```
 
-- **A line does not begin with `|`**, or its first cell is empty. One `|` at the end of a line does no harm.
+- **One `|` at the beginning and one at the end of a line** are dropped, so `| a | b |` is the same as `a | b`.
+- **To leave the first cell empty**, begin the line with `||`: `||a` is an empty cell and then `a`. In the same way, a
+  line that ends with an empty cell ends with `||`.
 - **Blanks around a cell** are dropped, and so are blank lines.
 - **A short row** gets empty cells at its end.
 - **A cell can't contain a `|`**, nor bold text or a link: it is plain text.

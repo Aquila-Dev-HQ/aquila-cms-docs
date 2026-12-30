@@ -128,8 +128,8 @@ dark background it therefore comes out light. To have it dark there too, set the
 
 A block is as wide as its slot. Its background fills that width, and its content keeps to
 [`$content-width`](/design/values#the-values) in the middle. On a page of the full width, a banner's colour therefore
-reaches both edges of the window while the texts of all blocks line up. Two blocks have no background of the full width:
-the promo panel, where it is that of the panel, and the button.
+reaches both edges of the window while the texts of all blocks line up. Three blocks have no background of the full
+width: the promo panel, where it is that of the panel, the button, and the divider, whose line is as wide as the content.
 
 - **Don't put the slot in a narrow container** if it is to hold blocks with a background: the background ends where the
   container does. A `max-width` on `body`, as in the page template that `--with page` writes, is such a container
@@ -157,7 +157,8 @@ runs from one edge of the window to the other. This rule lines it up with the ot
 
 The space at the sides is added to the width because it [counts in it](/design/overview#what-you-get). The same rule
 serves for a block of your own, by its class: `.block-hero` for a `HeroBlock`. A variant of your own of one of the
-module's blocks [does it inside its template](/components/variants#styles-of-your-own).
+module's blocks has to do it [in its own template and styles](/components/variants#styles-of-your-own): the class around
+it is the same for all variants of the block.
 
 After a change to a Sass file, compile it with `./mvnw -q process-resources` and reload the page.
 

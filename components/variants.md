@@ -69,7 +69,7 @@ Standard, Centered, Dark and Sunset: Standard first, then the module's, then you
 
 - **A key** is lower-case letters, digits and single hyphens, and begins with a letter: `dark-blue`, not `DarkBlue` or
   `dark_blue`.
-- **Give every key a label.** One without gives an empty line in the list.
+- **A key without a label**, `sunset:` with nothing after it, is shown by the key itself: "sunset".
 - **The block's name** is its [stored name](/components/overview#names), with the `aq-`.
 - **A mistake stops the start**, with [a message](/pages/errors#components-module) that says what to change: a name that
   is not a block's, a key of another shape, or a variant without a file.
@@ -111,7 +111,8 @@ aquila:
         dark: Night
 ```
 
-A variant that the module ships can be renamed in this way, but not taken out of the list.
+A variant that the module ships can be renamed in this way, but not taken out of the list. With nothing after the colon
+it keeps the label it has.
 
 ## What a template gets {#what-a-template-gets}
 
