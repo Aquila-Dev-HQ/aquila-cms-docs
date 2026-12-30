@@ -110,13 +110,18 @@ It differs from the original in three ways:
   "Rich text" needs [a rule of yours](/components/styles#rich-text), or it touches the edge of the window.
 - **The `<h1>` with the page's title is gone**, because a hero writes an `<h1>` of its own. If your pages don't all
   begin with a hero, keep the `<h1>` here and have editors choose another "Heading level" in the hero, so that a page
-  has one `<h1>`.
+  has one `<h1>`. In a page of the full width it touches the edge of the window, as rich text does: write it as
+  `<h1 class="page-title" th:text="${page.title}">Page title</h1>`, and add `.page-title` to
+  [the rule for rich text](/components/styles#rich-text).
 
 ### Run the site
 
 ```sh
 aquila run
 ```
+
+To check that both steps worked, open `http://localhost:8080/css/site.css`: it has rules for `.aq-hero`. In the admin,
+the list of blocks for a slot has "Hero", as the next section shows.
 
 ## Place a block
 
@@ -131,6 +136,31 @@ The blocks can be used once a [template](/pages/templates#the-template-in-the-ad
 Then **Pages**, New: type a title, choose the template, and in the slot choose "Hero" from the "Add block" menu. The
 dialog has two tabs. "Content" has the block's texts and pictures; "Style" has its [variant](/components/variants) and
 the level of its heading. Fill in the heading, press "Save block", save the page and publish it.
+
+### With the API {#with-the-api}
+
+A script can do the same through the [admin's API](/reference/api#admin), after the [login](/reference/api#login-flow).
+Two requests create a template and a page. The first is `POST /cms/api/admin/types/page-template/items`:
+
+```json
+{"data": {"name": "Content page", "file": "pages/content",
+  "slots": [{"key": "content", "blocks": [{"block": "aq-hero"}, {"block": "aq-card-grid"}]}]}}
+```
+
+The answer has the template's `id`, and an `_id` for each row in `data.slots[0].blocks`. The second is
+`POST /cms/api/admin/types/page/items`, with that `id` as `template`, and the `_id` of a block's row as its `source`:
+
+```json
+{"data": {"title": "Hello", "template": 1, "blocks": [
+  {"_type": "aq-hero", "slot": "content", "source": "<_id of the hero's row>", "heading": "Hello", "variant": "dark"},
+  {"_type": "aq-card-grid", "slot": "content", "source": "<_id of the card grid's row>",
+   "cards": [{"title": "First", "picture": 1}, {"title": "Second"}]}
+]}}
+```
+
+The other fields have the [keys of the blocks](/components/blocks). A picture is the id of its file in the media library,
+and "Button page" the id of a page. The page is a draft until you `POST` to
+`/cms/api/admin/types/page/items/{id}/publish`.
 
 ## The names of the blocks {#names}
 
@@ -216,9 +246,10 @@ There is no property that chooses which blocks exist. The rows of your templates
 
 - **No JavaScript**, so no carousel, no enlarged picture on a click and no coloured code. The accordion opens and closes
   by itself, because the browser does that.
-- **An address that an editor types with a `/` in front**, such as `/about`, is written as it is. If your site runs
-  under a path of its own (Spring Boot's `server.servlet.context-path`), that path is not put in front. Choosing the
-  page under "Button page" gives the right address in every site.
+- **An address that an editor types with a `/` in front**, such as `/about`, is written as it is: no
+  context path (a path that a whole site runs under) is put in front. Aquila CMS
+  [does not support one](/further/limits#context-paths) in 0.1.0 anyway. To link to a page of the site, better choose it
+  under "Button page": the link then follows the page when its address changes.
 - **A picture that is a link needs alternative text**, in the image and the logo row. It is set on the picture in the
   media library. Without it, the link has no name for a screen reader.
 - **Videos are YouTube's only.** See [Video](/components/blocks#video), also for the one setting that breaks them.

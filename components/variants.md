@@ -22,24 +22,26 @@ aquila:
         sunset: Sunset    # the variant's key, and the label that editors see
 ```
 
-**The file** is named after the block and the key, with two hyphens between them. It is a piece of HTML that the server
-fills in ([Thymeleaf](/reference/spring#thymeleaf)):
+**The file** is named after the block and the key, with two hyphens between them. It goes in the folder
+`src/main/resources/templates/blocks`, which a new site does not have yet: make it. The file is a piece of HTML that the
+server fills in ([Thymeleaf](/reference/spring#thymeleaf)):
 
 ```html
 <!--/* src/main/resources/templates/blocks/aq-hero--sunset.html */-->
 <section class="sunset-hero">
-  <th:block th:replace="~{blocks/aq-parts :: heading(${headingTag}, ${block.heading}, 'sunset-hero__heading')}"></th:block>
-  <p th:if="${!#strings.isEmpty(block.text)}" th:text="${block.text}">Text</p>
-  <th:block th:replace="~{blocks/aq-parts :: button(${block.buttonLabel}, ${block.buttonPage}, ${checkedButtonAddress}, 'aq-hero__button')}"></th:block>
+  <div class="sunset-hero__content">
+    <th:block th:replace="~{blocks/aq-parts :: heading(${headingTag}, ${block.heading}, 'sunset-hero__heading')}"></th:block>
+    <p class="sunset-hero__text" th:if="${!#strings.isEmpty(block.text)}" th:text="${block.text}">Text</p>
+    <th:block th:replace="~{blocks/aq-parts :: button(${block.buttonLabel}, ${block.buttonPage}, ${checkedButtonAddress}, 'aq-hero__button')}"></th:block>
+  </div>
 </section>
 ```
 
 The two `th:replace` lines take the heading and the button from the module's file of
-[shared pieces](#shared-pieces). The text is written by hand, as you would write anything else. The hero's picture is
+[shared pieces](#shared-pieces): after `::` come the name of the piece and, in brackets, the values it is given. The text is written by hand, as you would write anything else. The hero's picture is
 left out of this variant.
 
-**The styles** are yours. The module adds no class and no style for your variant. The classes here are free names, but
-`aq-hero__button` is the module's, so the button looks like that of the other heroes. After the `@use` lines:
+**The styles** are yours, and go after the `@use` lines:
 
 ```scss
 // src/main/sass/site.scss
@@ -47,9 +49,20 @@ left out of this variant.
   padding: var(--aq-space-6) var(--aq-space-2);
   color: #ffffff;
   background: linear-gradient(120deg, #5b3a78, #a8481a);
-  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.sunset-hero__content {
+  max-width: var(--aq-content-width);
+  margin-inline: auto;
+}
+
+.sunset-hero__text {
+  white-space: pre-line;
 }
 ```
+
+[The styles of your variant](#styles-of-your-own) says what each rule is for.
 
 Restart the site (`aquila run`), as after any change to the configuration or a template. The hero's "Variant" now lists
 Standard, Centered, Dark and Sunset: Standard first, then the module's, then yours, in the order you wrote them.
@@ -65,6 +78,25 @@ Standard, Centered, Dark and Sunset: Standard first, then the module's, then you
   add fields.
 - **Only this module's blocks** have variants of this kind. For a block of your own, see
   [Another view for a block](/pages/blocks#another-view-for-a-block).
+
+### The styles of your variant {#styles-of-your-own}
+
+The module adds no class and no style to a variant of yours, so what the other blocks do by themselves is up to you:
+
+- **Keep to the content width.** Your variant is as wide as the slot, and on a page of the full width its text would
+  begin at the edge of the window. The example has an outer element with the background and the space at the sides, and
+  an inner one with the width: `.sunset-hero__content` lines up with the content of the other blocks.
+- **Keep the line breaks** that an editor types in a "Text": that is `white-space: pre-line`. Without it they are shown
+  as blanks.
+- **Break long words**: that is `overflow-wrap: break-word`.
+
+Which rules reach your variant depends on the classes you write. The example has `aq-hero__button` from the module, so
+its button has the look of the module's button, as long as the hero's Sass file is loaded. It does not have `aq-hero`, so
+what you set on [`.aq-hero`](/components/styles#custom-properties) reaches neither the section nor its button: set the
+button's properties on `.sunset-hero` as well. If you want the module's look as a start, write
+`<section class="aq-hero sunset-hero">`. The section then has the space, the colours and the breaking of long words of
+the standard hero, together with your rules for `.aq-hero`, and your rules for `.sunset-hero` win where both set the same
+thing and come later.
 
 ### Another label {#another-label}
 
@@ -118,6 +150,10 @@ their place:
 
 The same goes for the items: `card.buttonAddress` and `logo.address` are the stored ones.
 
+**Write texts with `th:text`**, which shows HTML as text. `th:utext` writes a value as HTML, so whoever fills in the block
+could put a script on the page. It is right for one field only, the formatted text of the accordion's items
+(`item.text`), which the CMS has cleaned.
+
 ### Conditions on a text {#conditions}
 
 Write `th:if="${!#strings.isEmpty(block.text)}"`, not `th:if="${block.text}"`. Thymeleaf counts the texts "no", "off"
@@ -127,7 +163,7 @@ and "false" as false, so a heading "No" would vanish. For the other values, comp
 ### The variant itself {#the-variant-itself}
 
 `block.variant` is the stored key, such as `dark`. **Standard has two forms**: null, for a block whose "Variant" was
-never touched, and `standard`, where the editor has chosen it. They are drawn alike. The public API gives the same two,
+never chosen or was emptied again, and `standard`, where the editor has chosen it. They are drawn alike. The public API gives the same two,
 so code that asks for Standard has to expect both.
 
 ## The shared pieces {#shared-pieces}
@@ -185,8 +221,9 @@ When you remove a variant's line from the configuration, pages may still have bl
   The block "aq-hero" has the variant "sunset", which is not declared; it is drawn as Standard
   ```
 
-- **Editors** can't save or publish such a page until they choose another variant in that block. The message on the
-  field lists the keys that are left: `must be one of: standard, centered, dark`.
+- **Editors** can't save such a page until they choose another variant in that block. Nor can they publish it if it is a
+  draft or has changes that are not published yet. The message on the field lists the keys that are left:
+  `must be one of: standard, centered, dark`. A page that is published already stays so.
 
 So change the variant on the pages first, and then remove the line and the file. The warning names the block, not the
 page.

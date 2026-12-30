@@ -26,8 +26,9 @@ The names are those of the blocks without `aq-`: `accordion`, `button`, `call-to
 `divider`, `feature-list`, `hero`, `image`, `image-gallery`, `logo-row`, `promo-panel`, `quote`, `statistics`, `table`
 and `video`. Each file has the styles of all the variants that the block ships, and of no other block.
 
-- **`values` comes first.** Once you have set a value, a block's file that is loaded before it stops the build with
-  Sass's message `This module was already loaded, so it can't be configured using "with".`
+- **`values` comes first.** Some of the blocks' files, that of the hero for one, load the design values themselves, and
+  so does `aquila/components`. If one of those comes before a `values` that sets something, the build stops with Sass's
+  message `This module was already loaded, so it can't be configured using "with".`
 - **It is only about styles.** All sixteen blocks can still be offered in a template, and one without its styles is
   drawn as plain HTML.
 
@@ -50,7 +51,8 @@ Your own rules go after the `@use` lines of `site.scss`, and win over the module
 }
 ```
 
-A variant of yours gets no styles from the module, except for the classes of the module that you write in its template.
+A variant of yours gets no styles from the module, except for the classes of the module that you write in its template
+([The styles of your variant](/components/variants#styles-of-your-own)).
 
 ## Colours of a block {#custom-properties}
 
@@ -61,7 +63,7 @@ module never sets them, so you can set them in any of these places:
 ```scss
 // src/main/sass/site.scss, after the @use lines
 
-// every hero of the site
+// the heroes that the module draws, in every variant
 .aq-hero {
   --aq-hero-background: #dcefe3;
   --aq-hero-color: #1f4d36;
@@ -80,10 +82,12 @@ module never sets them, so you can set them in any of these places:
 }
 ```
 
+- **`.aq-hero` is on the module's own variants.** A variant of yours has that class, and what is set on it, only if you
+  [write it in the template](/components/variants#styles-of-your-own).
 - **A value set around a block reaches every variant of it**, Dark too. So a site that colours its heroes on an element
   around them, or on `:root`, and wants Dark to stay different, sets the properties on `.aq-hero--dark` as well.
 - **A value on the block itself wins over one from around it.** With all three rules above, `.brand-area` changes
-  nothing, because every hero has a value of its own.
+  nothing for the module's heroes, because each has a value of its own.
 - **To colour some of the blocks only**, give the template a second row for the block, with a name such as "Hero
   (brand)" and a **CSS class** such as `brand-area`. The class is written on the element around each block that was
   added from that row.
@@ -109,8 +113,10 @@ The two variants of the button block read the same two properties. A background 
 ```
 
 The line that shows which button has the keyboard's focus has the colour of the button's background. If you make the
-background of a filled button `transparent`, set `outline-color` on its class too, or the line can't be seen. (The
-outline variant has the colour of its label there.)
+background of a filled button `transparent`, set `outline-color` on its class too, or the line can't be seen. For the
+dark variants, set it on `.aq-hero--dark .aq-hero__button` or `.aq-call-to-action--dark .aq-call-to-action__button`: the
+module's own rule there has both classes, and would win over a rule with one. (The outline variant of the button block
+has the colour of its label there.)
 
 ### The dark variants on a dark site {#dark}
 
@@ -122,7 +128,8 @@ dark background it therefore comes out light. To have it dark there too, set the
 
 A block is as wide as its slot. Its background fills that width, and its content keeps to
 [`$content-width`](/design/values#the-values) in the middle. On a page of the full width, a banner's colour therefore
-reaches both edges of the window while the texts of all blocks line up.
+reaches both edges of the window while the texts of all blocks line up. Two blocks have no background of the full width:
+the promo panel, where it is that of the panel, and the button.
 
 - **Don't put the slot in a narrow container** if it is to hold blocks with a background: the background ends where the
   container does. A `max-width` on `body`, as in the page template that `--with page` writes, is such a container
@@ -131,7 +138,8 @@ reaches both edges of the window while the texts of all blocks line up.
 - **The number of columns follows the window, not the slot.** In a narrow container on a wide screen, a card grid still
   has three cards across, which is tight. Use "Two across" there.
 - **A long word is broken** where the line ends, without a hyphen, so that it can't make the page wider than a phone. In
-  a flex or grid column of your own, that takes `min-width: 0` on the column.
+  a flex or grid column of your own, that takes `min-width: 0` on the column. Table cells and code are the exception:
+  their box scrolls sideways instead.
 
 ### Rich text beside the blocks {#rich-text}
 
@@ -148,7 +156,8 @@ runs from one edge of the window to the other. This rule lines it up with the ot
 ```
 
 The space at the sides is added to the width because it [counts in it](/design/overview#what-you-get). The same rule
-serves for a block of your own, by its class: `.block-hero` for a `HeroBlock`.
+serves for a block of your own, by its class: `.block-hero` for a `HeroBlock`. A variant of your own of one of the
+module's blocks [does it inside its template](/components/variants#styles-of-your-own).
 
 After a change to a Sass file, compile it with `./mvnw -q process-resources` and reload the page.
 

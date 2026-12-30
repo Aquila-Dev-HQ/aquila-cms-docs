@@ -49,17 +49,20 @@ An address begins with https://, http://, mailto:, tel:, / or #
 ```
 
 The rule is there because a browser runs an address such as `javascript:...` when it is clicked. So `example.com` alone
-is refused too: write `https://example.com`.
+is refused too: write `https://example.com`. An address with a tab or a line break in it is refused with the same
+message.
 
 ### Texts, pictures and lists
 
-- **"Text" is plain text.** HTML in it is shown as typed, and line breaks are kept. The accordion's text is the one
+- **"Text" is plain text.** HTML in it is shown as typed. The module's styles keep the line breaks; a
+  template of your own [needs a rule for that](/components/variants#styles-of-your-own). The accordion's text is the one
   exception: it is formatted.
 - **A picture** is chosen from the media library, which also holds PDFs. Where such a file is chosen as a picture,
   nothing is drawn. The picture's alternative text is the one it has in the library. A required picture that is missing
   is refused with `must not be null`.
 - **The cards, features, items, statistics and logos** are lists in the block's dialog. An empty list draws
-  nothing; a heading above it is still drawn.
+  nothing; a heading above it is still drawn. Neither is an item without its required fields. The CMS refuses to save
+  one, but an import or an SQL script can leave one in the database.
 
 ## Hero {#hero}
 
@@ -450,7 +453,8 @@ https://www.youtube.com/shorts/ID
 https://youtu.be/ID
 ```
 
-Any other, that of a channel or of another video site for example, is refused with `Give the address of a YouTube
+`http://` works in place of `https://`, and `youtube.com` and `m.youtube.com` in place of `www.youtube.com`. Anything
+else, such as the address of a channel or of another video site, is refused with `Give the address of a YouTube
 video`. Only the shape of the address is checked, not whether the video exists. The player is loaded from
 `www.youtube-nocookie.com`, YouTube's second address for embedding. The page never contains the address as it was typed.
 

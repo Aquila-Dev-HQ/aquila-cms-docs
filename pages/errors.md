@@ -102,7 +102,8 @@ The variant "K" of the block "B" has no template; create L
 - **No template**: create the file ([Add a variant](/components/variants#add-a-variant)), or take the line out of the
   configuration.
 
-This one also stops the start, and means that the site has version 0.1.0 of the pages module:
+This one also stops the start, and means that the site has version 0.1.0 of the pages module. The line begins with this
+text, and Java adds a note in brackets at its end:
 
 ```text
 java.lang.IllegalAccessError: class dev.aquilacms.components.variant.Variants tried to access private method 'boolean dev.aquilacms.page.block.BlockViews.exists(java.lang.String)'
