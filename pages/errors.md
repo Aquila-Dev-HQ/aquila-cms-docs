@@ -45,7 +45,7 @@ A template is made in the admin, so a mistake in one can't stop the site from st
 | A template's file has gone | Its pages answer 500, with an ERROR in the log: `Page 3 ("about") uses the template "T", whose file "F" does not exist`. The template can't be saved until another file is chosen (`must be one of: ...`). |
 | A template's controller has gone | Its pages are drawn without its data, with a WARN each time: `... whose controller "K" does not exist; the page is drawn without its data`. The template can't be saved until another is chosen or the field is cleared. |
 | A page controller throws | 500; ERROR: `Page 3 ("about") could not be prepared by the controller "K" of its template "T"`. |
-| A block's `prepare` throws | 500; ERROR: `Page 3 ("about"): the block "hero" (id) could not be prepared`. |
+| A block's `prepare` or `viewName()` throws | 500; ERROR: `Page 3 ("about"): the block "hero" (id) could not be prepared`. |
 | A block's view fails | 500; ERROR: `Page 3 ("about"): the block "hero" (id) could not be drawn`. |
 | The template file fails | 500; ERROR: `Page 3 ("about") could not be drawn by its template "T"`. |
 | A block [names a view](/pages/blocks#another-view-for-a-block) that does not exist, or a name that is refused | The block is drawn with the view named after its class, with [a WARN](#named-view-warning). |

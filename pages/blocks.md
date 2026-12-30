@@ -151,7 +151,9 @@ public class HeroBlock extends AquilaPageBlock {
     private String text;
 
     @CmsField @FormTab("Style")
-    private String variant;
+    private Variant variant;                         // an enum field is a dropdown in the dialog
+
+    public enum Variant { DARK, WIDE }
 
     // public getters and setters
 }
@@ -174,6 +176,8 @@ variant.
 - **A tab is only where a field is drawn.** What is stored and what the public API gives are the same with or without
   it.
 - **A blank name stops the start**, with [a message](/pages/errors#at-startup) that names the field.
+- **To check the tabs without opening the dialog**, ask for [`GET /cms/api/admin/page/block-tabs`](/reference/api#admin)
+  as a logged-in admin.
 
 Another label for a tab goes in your messages file, under the key `FormTab.` and the name:
 
@@ -188,7 +192,8 @@ The key is case-sensitive: it uses the name as that block's first field on the t
 
 ## Another view for a block {#another-view-for-a-block}
 
-A block can have more than one view, and choose one for each place it is put on a page. Override `viewName()`:
+A block can have more than one view, and say for each placed block which one draws it. Here the editor's choice of
+"Variant" does: override `viewName()`.
 
 ```java
 // src/main/java/com/example/mysite/blocks/HeroBlock.java
@@ -201,6 +206,7 @@ import dev.aquilacms.page.block.AquilaPageBlock;
 import dev.aquilacms.page.block.FormTab;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import java.util.Locale;
 
 public class HeroBlock extends AquilaPageBlock {
 
@@ -214,19 +220,26 @@ public class HeroBlock extends AquilaPageBlock {
     private String text;
 
     @CmsField @FormTab("Style")
-    private String variant;
+    private Variant variant;
+
+    public enum Variant { DARK, WIDE }
 
     @Override
     protected String viewName() {
-        return "dark".equals(variant) ? "blocks/hero--dark" : null;     // null: the view named after the class
+        if (variant == null) {
+            return null;                             // null: the view named after the class, blocks/hero
+        }
+        return "blocks/hero--" + variant.name().toLowerCase(Locale.ROOT);
     }
 
     // public getters and setters
 }
 ```
 
+Then add the view for "Dark", and keep `blocks/hero.html` beside it:
+
 ```html
-<!-- src/main/resources/templates/blocks/hero--dark.html -->
+<!--/* src/main/resources/templates/blocks/hero--dark.html */-->
 <div class="dark">
   <h2 th:text="${block.heading}">Heading</h2>
   <img th:if="${block.image}" th:src="${block.image.url}" th:alt="${block.image.altText}">
@@ -234,34 +247,41 @@ public class HeroBlock extends AquilaPageBlock {
 </div>
 ```
 
-Keep `blocks/hero.html` beside it. A hero whose "Variant" is `dark` is now drawn with the new file, and every other
-one as before.
+Restart the site, as after any change to Java code. A hero with no variant is drawn by `hero.html`, and one with "Dark"
+by `hero--dark.html`.
 
-- **It is asked for each placed block** when a page is drawn, after the block's
+"Wide" has no file yet. A hero with it does not break the page: it is drawn by `hero.html`, and the log has this
+warning:
+
+```text
+Page block com.example.mysite.blocks.HeroBlock asked for the view "blocks/hero--wide", which does not exist; create classpath:/templates/blocks/hero--wide.html. It was drawn with blocks/hero.
+```
+
+Create that file in `src/main/resources/templates/blocks/` and run `./mvnw -q process-resources`. The running site uses
+it from the next visit. Saving the file under `src/` alone is not enough: the site reads the copy that the build makes
+in `target/classes`.
+
+- **`viewName()` is asked for each placed block** when a page is drawn, after the block's
   [`prepare`](/pages/loading-data#data-for-one-block), so it can use what that loaded.
 - **The view named after the class is still required.** It draws the block when `viewName()` gives null, and it is what
   the module falls back to.
-- **A view name is the file's path under `templates/`, without `.html`.** It may hold the letters `a` to `z` in either
-  case, digits, `-`, `_` and `/`, with no `/` at either end and no two in a row, and be at most 200 characters long.
-- **A name that is refused, or whose file does not exist, does not break the page.** The block is drawn with the view
-  named after its class, and the log has [a warning](/pages/errors#named-view-warning).
+- **A view name is the file's path as Thymeleaf knows it**: with Spring Boot's defaults, the path under `templates/`
+  without `.html`. A `spring.thymeleaf.prefix` or `suffix` of your own takes their place.
+- **A view name may hold** the letters `a` to `z` in either case, digits, `-`, `_` and `/`, with no `/` at either end
+  and no two in a row, and be at most 200 characters long.
+- **A name that is refused, or whose file does not exist,** gives [a warning](/pages/errors#named-view-warning) and the
+  view named after the class.
 - **A view that exists has to work as a block's view.** Name a page template, with its `<aquila:slot>` tags, and the
   page answers 500: the fallback is only for a name that is refused or missing.
 - **Keep named views under `blocks/`.** A view there is found in a module's jar also by a site with a
   `spring.thymeleaf.prefix` of its own.
 - **Never return a value an editor chose without checking it against what you offer.** Whoever edits the page could
-  otherwise pick any view of your site. The method above only compares the value. To build the name from it, check it
-  first:
-
-  ```java
-  return variant != null && Set.of("dark", "wide").contains(variant) ? "blocks/hero--" + variant : null;
-  ```
-
-  That line needs `import java.util.Set;`.
+  otherwise pick any view of your site. The enum above is such a check: only its constants can be saved. A value from a
+  `String` field needs a check of your own.
 - **A named view gets [the same](#what-a-blocks-view-gets) as any block view**, and is drawn inside the same element,
   `<div class="block block-hero">`.
-- **A view file you add while the site runs** is used once the build has copied it into `target/classes`. Run
-  `./mvnw -q process-resources`; saving the file under `src/` alone is not enough.
+- **A module can check its views at startup.** The bean `BlockViews`, in `dev.aquilacms.page.block`, has `isViewName`
+  (whether a name has the right shape), `exists` (whether there is such a view) and `fileOf` (the file to create).
 
 ## Blocks on a page
 

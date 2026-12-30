@@ -34,6 +34,7 @@ Until the tool's next release, `--with page` writes version `0.1.0` of the modul
 `<properties>` in the site's `pom.xml`:
 
 ```xml
+<!-- pom.xml -->
 <aquila-page.version>0.2.0</aquila-page.version>
 ```
 
