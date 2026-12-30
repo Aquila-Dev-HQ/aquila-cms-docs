@@ -24,6 +24,8 @@ an admin at `/cms/admin/` in which its content is edited.
 - **The design system module**, `aquila-design`, which you add if you want it: design values in Sass that your site's
   build compiles into a stylesheet, and an admin screen for editing them during development. See
   [Design system](/design/overview).
+- **The components module**, `aquila-components`, which you add if you want it: sixteen ready-made blocks for the pages
+  module, styled from the values of the design system module. See [Components](/components/overview).
 
 ## What you need to know
 

@@ -44,6 +44,15 @@ export default [
     ],
   },
   {
+    text: 'Components',
+    items: [
+      { text: 'Overview and installing', link: '/components/overview' },
+      { text: 'The blocks', link: '/components/blocks' },
+      { text: 'Variants', link: '/components/variants' },
+      { text: 'Styles', link: '/components/styles' },
+    ],
+  },
+  {
     text: 'Going further',
     items: [
       { text: 'Extending a type', link: '/further/extending-a-type' },

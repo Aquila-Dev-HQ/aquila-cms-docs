@@ -6,9 +6,9 @@ of the message.
 Every check fails startup before the first request. Those of your classes do so with an `AquilaStartupException` naming
 the class (and field): they are Java mistakes caught early, like a compile error would be. Those of
 [the password and the database](#the-password-and-the-database) do so with an `IllegalStateException`. The errors of the
-pages module about templates, page controllers and block views are on [Errors](/pages/errors). Those of a module's
-migrations and admin screens belong to the pages on a module's [migrations](/modules/migrations) and [admin
-screens](/modules/admin-plugins).
+pages module about templates, page controllers and block views are on [Errors](/pages/errors), and so are
+[those of the components module](/pages/errors#components-module). Those of a module's migrations and admin screens
+belong to the pages on a module's [migrations](/modules/migrations) and [admin screens](/modules/admin-plugins).
 
 ## Content types and fields
 

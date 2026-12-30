@@ -81,4 +81,43 @@ Page blocks have asked for 1000 views that could not be used. Further such warni
 If you see it, a block is probably building names from values it has not checked, and a name that fails from then on gets
 no warning of its own.
 
+## The components module {#components-module}
+
+These messages come only with [`aquila-components`](/components/overview). The first three are about the
+[variants](/components/variants) in the site's `application.yml`. Each stops the start:
+
+```text
+aquila.components.variants.B: no such block; the blocks are aq-hero, aq-call-to-action, aq-button, aq-promo-panel, aq-card-grid, aq-feature-list, aq-accordion, aq-image-gallery, aq-statistics, aq-logo-row, aq-image, aq-quote, aq-divider, aq-code-sample, aq-video, aq-table
+aquila.components.variants.B.K: a variant's key is lower-case letters, digits and single hyphens, and begins with a letter
+The variant "K" of the block "B" has no template; create L
+```
+
+`B` is the name of a block, `K` the key of a variant and `L` a file, such as
+`classpath:/templates/blocks/aq-hero--sunset.html`: that is `templates/blocks/aq-hero--sunset.html` in
+`src/main/resources/`. Spring wraps the first two in messages of its own, so look for the last line that begins with
+`Caused by:`.
+
+- **No such block**: write the block's [stored name](/components/overview#names), `aq-hero` and not `hero`.
+- **A variant's key**: write another key, such as `dark-blue` for `DarkBlue`.
+- **No template**: create the file ([Add a variant](/components/variants#add-a-variant)), or take the line out of the
+  configuration.
+
+This one also stops the start, and means that the site has version 0.1.0 of the pages module:
+
+```text
+java.lang.IllegalAccessError: class dev.aquilacms.components.variant.Variants tried to access private method 'boolean dev.aquilacms.page.block.BlockViews.exists(java.lang.String)'
+```
+
+Set `<aquila-page.version>` in `pom.xml` to `0.2.0`
+([What the components module needs](/components/overview#what-it-needs)).
+
+While the site runs, there is one warning, given once for a block and a variant until the site restarts:
+
+```text
+The block "B" has the variant "K", which is not declared; it is drawn as Standard
+```
+
+A page still has a variant whose line has gone from the configuration. Put the line back, or choose another variant on
+that page ([Take a variant away](/components/variants#take-a-variant-away)).
+
 Next: [Design system: overview and installing](/design/overview).

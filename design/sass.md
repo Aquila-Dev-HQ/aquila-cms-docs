@@ -130,4 +130,4 @@ font that is neither built in nor declared stops it with the
 This changes what reads the property, including the base styles (the colour of a link under the pointer here). The Sass
 function `dark` still gives the derived shade.
 
-Next: [Extending a type](/further/extending-a-type).
+Next: [Components: overview and installing](/components/overview).
