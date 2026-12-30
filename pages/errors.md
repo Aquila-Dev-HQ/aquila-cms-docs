@@ -27,6 +27,7 @@ returns a bean ([Bean, injection](/reference/spring#bean-injection)).
 | Message (shortened) | Meaning and fix |
 |---|---|
 | `Page block B has no view file; create L` | Create the file L ([Writing a block](/pages/blocks#writing-a-block)). |
+| `Field B.f has @FormTab with no name; give the tab a name or remove the annotation` | Write a name in the [`@FormTab`](/pages/blocks#tabs-in-a-blocks-dialog) of the field `f`, or take the annotation off. |
 | `Two record classes have the name 'N': A and B` | Two blocks have one stored name. Rename one of the classes. |
 | `B.f: this field of a record class would not be stored` | Add `@CmsField` to the field, or make it `transient` ([Writing a block](/pages/blocks#writing-a-block)). |
 | `Two page controllers have the stored name "K": A and B` | Rename one of the classes. If both are a `@Component` with the same class name, Spring stops first, with a `ConflictingBeanDefinitionException`; the fix is the same. |
@@ -47,8 +48,27 @@ A template is made in the admin, so a mistake in one can't stop the site from st
 | A block's `prepare` throws | 500; ERROR: `Page 3 ("about"): the block "hero" (id) could not be prepared`. |
 | A block's view fails | 500; ERROR: `Page 3 ("about"): the block "hero" (id) could not be drawn`. |
 | The template file fails | 500; ERROR: `Page 3 ("about") could not be drawn by its template "T"`. |
+| A block [names a view](/pages/blocks#another-view-for-a-block) that does not exist, or a name that is refused | The block is drawn with the view named after its class, with [a WARN](#named-view-warning). |
 | A block's class has gone | The block is skipped on the page and marked in the page form ([Blocks on a page](/pages/blocks#blocks-on-a-page)). |
 | A slot is only in the file, or only in the template | Nothing is drawn for it. The template's form has a hint. |
 | There is no template yet | The page form has none to pick, so no page can be saved. [Make one](/pages/templates#the-template-in-the-admin). |
+
+## A view name that is not used {#named-view-warning}
+
+When [`viewName()`](/pages/blocks#another-view-for-a-block) gives a name that can't be used, the log has one of these
+two warnings. `B` is the block's class with its package, `V` the name, `F` the file to create and `D` the view named
+after the class:
+
+```text
+Page block B asked for the view "V", which does not exist; create F. It was drawn with D.
+Page block B asked for the view "V", which is not a view name: only letters, digits, - and _ between single slashes. It was drawn with D.
+```
+
+- **For a view that does not exist**, create the file `F`, or correct the name in the code. A file added under `src/`
+  while the site runs is used once the build has copied it: `./mvnw -q process-resources`.
+- **For a refused name**, give a name of the [right shape](/pages/blocks#another-view-for-a-block). The second warning
+  is also what a name of more than 200 characters gets. A long name is cut short in the log.
+- **Each is written once** for a block class and a name, until the site restarts, however often the page is visited. It
+  names the class, not the page.
 
 Next: [Design system: overview and installing](/design/overview).

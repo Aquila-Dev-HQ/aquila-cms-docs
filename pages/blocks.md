@@ -1,7 +1,7 @@
 # Blocks
 
-After this page you can write a block, a piece of a page that editors place in a slot, and you know what happens to
-placed blocks when a template or the code changes.
+After this page you can write a block, a piece of a page that editors place in a slot, put the fields of its dialog on
+tabs and let it choose between views, and you know what happens to placed blocks when a template or the code changes.
 
 ## Writing a block
 
@@ -121,6 +121,147 @@ public class ButtonBlock extends AquilaPageBlock {
   `pageUrls.of` returns null for a page that is not published.
 - **A forgotten `put` can go unnoticed.** If a block's view uses `${posts}` and the block didn't put it, a variable
   `posts` of the page controller is shown instead. Give the variables of blocks names of their own.
+
+## Tabs in a block's dialog {#tabs-in-a-blocks-dialog}
+
+The dialog in which an editor fills in a block can have tabs, so that the content is apart from the settings. Put
+`@FormTab`, with the name of a tab, on a field:
+
+```java
+// src/main/java/com/example/mysite/blocks/HeroBlock.java
+package com.example.mysite.blocks;
+
+import dev.aquilacms.cms.content.CmsField;
+import dev.aquilacms.cms.content.CmsFieldType;
+import dev.aquilacms.cms.content.MediaRef;
+import dev.aquilacms.page.block.AquilaPageBlock;
+import dev.aquilacms.page.block.FormTab;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class HeroBlock extends AquilaPageBlock {
+
+    @CmsField @NotBlank @Size(max = 120)
+    private String heading;
+
+    @CmsField
+    private MediaRef image;
+
+    @CmsField(type = CmsFieldType.RICH_TEXT) @Size(max = 20000)
+    private String text;
+
+    @CmsField @FormTab("Style")
+    private String variant;
+
+    // public getters and setters
+}
+```
+
+The dialog of this block now has two tabs: "Content", with the heading, the image and the text, and "Style", with the
+variant.
+
+- **A field without `@FormTab` is on the tab "Content".** `@FormTab("Content")` says the same.
+- **"Content" comes first**, if any field is on it. The other tabs follow in the order in which the dialog's fields
+  first name them.
+- **The name is yours to choose**: any text that is not blank. Capital letters and spaces at the ends make no
+  difference, so `Style` and `style` are one tab. The tab shows the spelling of its first field.
+- **One tab means no tab bar.** A block that marks nothing, or puts every field on the same tab, has the dialog it
+  would have without the annotation.
+- **An error doesn't stay hidden.** A tab that holds a field with an error message has a red dot, and the dialog
+  shows such a tab when it opens, or when "Save block" finds a required field empty.
+- **It counts on a block's own fields**, inherited ones included. It has no effect on the fields of a record inside a
+  block, such as the cards of a [list](/basics/records).
+- **A tab is only where a field is drawn.** What is stored and what the public API gives are the same with or without
+  it.
+- **A blank name stops the start**, with [a message](/pages/errors#at-startup) that names the field.
+
+Another label for a tab goes in your messages file, under the key `FormTab.` and the name:
+
+```properties
+# src/main/resources/messages.properties
+FormTab.Style=Look
+```
+
+The key is case-sensitive: it uses the name as that block's first field on the tab spells it. So if one block writes
+`Style` and another `style`, each needs its own line. A space in a name is written `\ ` in this file:
+`FormTab.Small\ print=Legal`.
+
+## Another view for a block {#another-view-for-a-block}
+
+A block can have more than one view, and choose one for each place it is put on a page. Override `viewName()`:
+
+```java
+// src/main/java/com/example/mysite/blocks/HeroBlock.java
+package com.example.mysite.blocks;
+
+import dev.aquilacms.cms.content.CmsField;
+import dev.aquilacms.cms.content.CmsFieldType;
+import dev.aquilacms.cms.content.MediaRef;
+import dev.aquilacms.page.block.AquilaPageBlock;
+import dev.aquilacms.page.block.FormTab;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class HeroBlock extends AquilaPageBlock {
+
+    @CmsField @NotBlank @Size(max = 120)
+    private String heading;
+
+    @CmsField
+    private MediaRef image;
+
+    @CmsField(type = CmsFieldType.RICH_TEXT) @Size(max = 20000)
+    private String text;
+
+    @CmsField @FormTab("Style")
+    private String variant;
+
+    @Override
+    protected String viewName() {
+        return "dark".equals(variant) ? "blocks/hero--dark" : null;     // null: the view named after the class
+    }
+
+    // public getters and setters
+}
+```
+
+```html
+<!-- src/main/resources/templates/blocks/hero--dark.html -->
+<div class="dark">
+  <h2 th:text="${block.heading}">Heading</h2>
+  <img th:if="${block.image}" th:src="${block.image.url}" th:alt="${block.image.altText}">
+  <th:block th:utext="${block.text}">Text</th:block>
+</div>
+```
+
+Keep `blocks/hero.html` beside it. A hero whose "Variant" is `dark` is now drawn with the new file, and every other
+one as before.
+
+- **It is asked for each placed block** when a page is drawn, after the block's
+  [`prepare`](/pages/loading-data#data-for-one-block), so it can use what that loaded.
+- **The view named after the class is still required.** It draws the block when `viewName()` gives null, and it is what
+  the module falls back to.
+- **A view name is the file's path under `templates/`, without `.html`.** It may hold the letters `a` to `z` in either
+  case, digits, `-`, `_` and `/`, with no `/` at either end and no two in a row, and be at most 200 characters long.
+- **A name that is refused, or whose file does not exist, does not break the page.** The block is drawn with the view
+  named after its class, and the log has [a warning](/pages/errors#named-view-warning).
+- **A view that exists has to work as a block's view.** Name a page template, with its `<aquila:slot>` tags, and the
+  page answers 500: the fallback is only for a name that is refused or missing.
+- **Keep named views under `blocks/`.** A view there is found in a module's jar also by a site with a
+  `spring.thymeleaf.prefix` of its own.
+- **Never return a value an editor chose without checking it against what you offer.** Whoever edits the page could
+  otherwise pick any view of your site. The method above only compares the value. To build the name from it, check it
+  first:
+
+  ```java
+  return variant != null && Set.of("dark", "wide").contains(variant) ? "blocks/hero--" + variant : null;
+  ```
+
+  That line needs `import java.util.Set;`.
+- **A named view gets [the same](#what-a-blocks-view-gets) as any block view**, and is drawn inside the same element,
+  `<div class="block block-hero">`.
+- **A view file you add while the site runs** is used once the build has copied it into `target/classes`. Run
+  `./mvnw -q process-resources`; saving the file under `src/` alone is not enough.
 
 ## Blocks on a page
 

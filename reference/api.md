@@ -62,6 +62,7 @@ field shows in the public API.
 | GET | `/cms/api/admin/media/{id}/usage` | admin session | What uses this file: `[{typeApiId, itemId, title, via}]` (media fields, rich text, lists of records and pending edits). |
 | DELETE | `/cms/api/admin/media/{id}` | admin session | Delete (refused while used). |
 | GET | `/cms/api/admin/page/template-files` | admin session | Only with `aquila-page`: the template files with the slot tags in each, `[{view, slots}]`, ordered by view name (see [Pages](/pages/overview)). |
+| GET | `/cms/api/admin/page/block-tabs` | admin session | Only with `aquila-page`: the tabs of each block that has more than one, `{block: [{name, label, keys}]}`, where `block` is the block's stored name and `keys` are the names of the fields on the tab (see [Blocks](/pages/blocks#tabs-in-a-blocks-dialog)). |
 
 Anything else under `/cms/**` needs an admin session (401 otherwise, 403 for a missing CSRF token).
 

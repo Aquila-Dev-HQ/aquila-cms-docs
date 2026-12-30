@@ -22,13 +22,20 @@ and `LatestPostsData`.
 
 ## Install it
 
-Release 0.1.0 is on Maven Central, built for the platform's release 0.1.0.
+Release 0.2.0 is on Maven Central, built for the platform's release 0.1.0.
 
 ### In a new site
 
 Create the site with `aquila new my-site --with page`: see
 [Create a site and run it](/start/installation#create-a-site-and-run-it). What `--with page` adds is listed on
 [What a site contains](/start/site-layout#worth-knowing).
+
+Until the tool's next release, `--with page` writes version `0.1.0` of the module. For 0.2.0, change this line under
+`<properties>` in the site's `pom.xml`:
+
+```xml
+<aquila-page.version>0.2.0</aquila-page.version>
+```
 
 ### In a site you already have
 
@@ -38,7 +45,7 @@ A site adds one dependency to its `pom.xml`:
 <dependency>
   <groupId>dev.aquila-cms</groupId>
   <artifactId>aquila-page</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
@@ -53,6 +60,17 @@ before also needs what
 
 [Make a template](/pages/templates) in the admin. A page can't be saved without one, and the module ships none. It does
 ship one block, "Rich text".
+
+## From 0.1.0 {#from-010}
+
+Change the module's version number to `0.2.0`. If your `pom.xml` has `<aquila-page.version>` under `<properties>`, as
+a site made with `--with page` does, change it there; if not, in the `<version>` of the `aquila-page` dependency.
+Nothing else changes: the platform stays at 0.1.0, there is no new migration, and your blocks look and behave as before.
+
+New in 0.2.0, for the blocks that want them:
+
+- **[Tabs in a block's dialog](/pages/blocks#tabs-in-a-blocks-dialog)**, to keep content and settings apart.
+- **[Another view for a block](/pages/blocks#another-view-for-a-block)**, chosen for each placed block.
 
 ## Switching it off
 
@@ -72,8 +90,9 @@ ship one block, "Rich text".
 - **Migrations.** The module runs its own, with a history table of its own: see
   [The order of migrations](/basics/migrations#the-order-of-migrations). The module's tests run its PostgreSQL migration
   against a real PostgreSQL 17 server, and the release workflow stops if they are skipped.
-- **Admin API.** The module adds an address for the admin that lists the template files and their slots: see
-  [the API reference](/reference/api#admin). Templates themselves are items of the type `page-template`.
+- **Admin API.** The module adds two addresses for the admin, one with the template files and their slots and one with
+  the tabs of the blocks: see [the API reference](/reference/api#admin). Templates themselves are items of the type
+  `page-template`.
 - **Before you go live**, read what [a ticked home page](/pages/urls#the-home-page) replaces, and how page URLs meet
   [your security rules](/pages/urls#page-urls-and-what-wins-over-a-page).
 - **How it is built.** [Writing a module](/modules/overview) explains the mechanisms this module is built from (its
